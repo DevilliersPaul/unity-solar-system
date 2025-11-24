@@ -14,11 +14,6 @@ public class ObjectInfos : MonoBehaviour
         sphereCollider = GetComponent<SphereCollider>();
     }
 
-    public Vector3 GetPosition()
-    {
-        return transform.position;
-    }
-
     public string GetName()
     {
         return nameObject;
