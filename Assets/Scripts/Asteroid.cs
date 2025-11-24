@@ -2,7 +2,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-public class NewMonoBehaviourScript : MonoBehaviour
+public class Asteroid : MonoBehaviour
 {
     public GameObject asteroid;
     public Slider sliderMass;
