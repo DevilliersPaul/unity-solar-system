@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class SelectObject : MonoBehaviour
 {
-    [SerializeField] private float moveSpeed = 1f;
-    [SerializeField] private float rotateSpeed = 1f;
+    [Min(1f)] [SerializeField] private float moveSpeed = 1f;
+    [Min(1f)] [SerializeField] private float rotateSpeed = 1f;
 
     private bool isMoving = false;
     private float movingProgress = 0f;
@@ -12,7 +12,11 @@ public class SelectObject : MonoBehaviour
 
     private bool isRotating = false;
     private Quaternion toRotation = Quaternion.identity;
+    private Quaternion initialRotation = Quaternion.identity;
     private float rotationProgress = 0f;
+
+    private GameObject aimObject = null;
+    public Transform sunTransform = null;
 
 
     private void Update()
@@ -33,39 +37,39 @@ public class SelectObject : MonoBehaviour
             {
                 if (hit.transform != null && Input.GetMouseButtonDown(0))
                 {
-                    SetRotationAndMovement(hit);
+                    aimObject = hit.collider.gameObject;
+                    SetRotationAndMovement();
                 }
             }
         }
     }
 
-    private void SetRotationAndMovement(RaycastHit hit)
+    private void SetRotationAndMovement()
     {
-        ObjectInfos objectInfos = hit.transform.GetComponent<ObjectInfos>();
-
-        if (objectInfos != null)
+        if (aimObject.transform.TryGetComponent<ObjectInfos>(out ObjectInfos objectInfos))
         {
             Vector3 direction = (objectInfos.GetPosition() - transform.position).normalized;
+            initialRotation = transform.rotation;
             toRotation = Quaternion.LookRotation(direction);
             isRotating = true;
 
             startPosition = transform.position;
-            float distance = Vector3.Distance(startPosition, objectInfos.GetPosition());
-            distance -= objectInfos.GetRadius() * 2.5f;
-            destPosition = startPosition + (direction * distance);
-            isMoving = true;
+            Vector3 sunToObjectPosition = (objectInfos.GetPosition() - sunTransform.position).normalized;
+            float distanceBetweenObjectAndSun = Vector3.Distance(objectInfos.GetPosition(), sunTransform.position);
+            distanceBetweenObjectAndSun += objectInfos.GetRadius() * 2.5f;
+            destPosition = sunTransform.position + (sunToObjectPosition * distanceBetweenObjectAndSun);
         }
     }
 
     private void Rotate()
     {
         rotationProgress += rotateSpeed * Time.deltaTime;
-        transform.rotation = Quaternion.Slerp(transform.rotation, toRotation, rotationProgress);
-
+        transform.rotation = Quaternion.Slerp(initialRotation, toRotation, rotationProgress);
         if (rotationProgress >= 1f)
         {
             isRotating = false;
             rotationProgress = 0f;
+            isMoving = true;
         }
     }
 
@@ -73,7 +77,8 @@ public class SelectObject : MonoBehaviour
     {
         movingProgress += moveSpeed * Time.deltaTime;
         transform.position = Vector3.Slerp(startPosition, destPosition, movingProgress);
-        
+        transform.LookAt(aimObject.transform.position);
+
         if (movingProgress >= 1f)
         {
             isMoving = false;
