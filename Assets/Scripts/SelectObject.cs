@@ -21,6 +21,8 @@ public class SelectObject : MonoBehaviour
     public bool isObjectVisualized = false;
     public bool isMovingToObject = false;
 
+    private float zoom = 3f;
+
     private void Update()
     {
         if (isRotating)
@@ -51,9 +53,18 @@ public class SelectObject : MonoBehaviour
         {
             if (aimObject.transform.TryGetComponent<ObjectInfos>(out ObjectInfos objectInfos))
             {
+                if(Input.mouseScrollDelta.y > 0f)
+                {
+                    zoom -= 0.1f;
+                }
+                else if(Input.mouseScrollDelta.y < 0f)
+                {
+                    zoom += 0.1f;
+                }
+
                 Vector3 sunToObjectPosition = (aimObject.transform.position - sunTransform.position).normalized;
                 float distanceBetweenObjectAndSun = Vector3.Distance(aimObject.transform.position, sunTransform.position);
-                distanceBetweenObjectAndSun += objectInfos.GetRadius() * 2.5f;
+                distanceBetweenObjectAndSun += objectInfos.GetRadius() * zoom;
                 transform.position = sunTransform.position + (sunToObjectPosition * distanceBetweenObjectAndSun);
                 transform.LookAt(aimObject.transform.position);
             }
@@ -77,7 +88,7 @@ public class SelectObject : MonoBehaviour
             startPosition = transform.position;
             Vector3 sunToObjectPosition = (aimObject.transform.position - sunTransform.position).normalized;
             float distanceBetweenObjectAndSun = Vector3.Distance(aimObject.transform.position, sunTransform.position);
-            distanceBetweenObjectAndSun += objectInfos.GetRadius() * 2.5f;
+            distanceBetweenObjectAndSun += objectInfos.GetRadius() * 3f;
             destPosition = sunTransform.position + (sunToObjectPosition * distanceBetweenObjectAndSun);
         }
     }
