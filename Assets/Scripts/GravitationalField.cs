@@ -25,4 +25,12 @@ public class GravitationalField : MonoBehaviour
         }
         return totalAcceleration;
     }
+
+    public void RegisterObject(Verlet obj)
+    {
+        if (!objects.Contains(obj))
+        {
+            objects.Add(obj);
+        }
+    }
 }
