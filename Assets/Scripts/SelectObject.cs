@@ -16,12 +16,21 @@ public class SelectObject : MonoBehaviour
     private float rotationProgress = 0f;
 
     private GameObject aimObject = null;
-    public Transform sunTransform = null;
+    [SerializeField] private Transform sunTransform = null;
 
-    public bool isObjectVisualized = false;
+    private bool isObjectVisualized = false;
     public bool isMovingToObject = false;
 
-    private float zoom = 3f;
+    private float initialZoom = 3f;
+    private float zoom = 0f;
+    private float angleX = 0f;
+    private float angleY = 0f;
+    [SerializeField] private float rotationSpeed = 30f;
+
+    private void Start()
+    {
+        zoom = initialZoom;        
+    }
 
     private void Update()
     {
@@ -36,15 +45,22 @@ public class SelectObject : MonoBehaviour
 
         if(!isRotating && !isMoving)
         {
-            RaycastHit hit;
-            if (Physics.Raycast(Camera.main.ScreenPointToRay(Input.mousePosition), out hit))
+            if (Input.GetMouseButtonDown(0))
             {
-                if (hit.transform != null && Input.GetMouseButtonDown(0))
+                RaycastHit hit;
+                if (Physics.Raycast(Camera.main.ScreenPointToRay(Input.mousePosition), out hit))
                 {
-                    isObjectVisualized = false;
-                    aimObject = hit.collider.gameObject;
-                    SetRotationAndMovement();
-                    isMovingToObject = true;
+                    if (hit.transform.TryGetComponent<ObjectInfos>(out ObjectInfos objectInfos))
+                    {
+                        ResetValues();
+                        aimObject = hit.collider.gameObject;
+                        SetRotationAndMovement(objectInfos);
+                        isMovingToObject = true;
+                    }
+                }
+                else
+                {
+                    ResetValues();
                 }
             }
         }
@@ -53,44 +69,32 @@ public class SelectObject : MonoBehaviour
         {
             if (aimObject.transform.TryGetComponent<ObjectInfos>(out ObjectInfos objectInfos))
             {
-                if(Input.mouseScrollDelta.y > 0f)
-                {
-                    zoom -= 0.1f;
-                }
-                else if(Input.mouseScrollDelta.y < 0f)
-                {
-                    zoom += 0.1f;
-                }
+                zoom -= Input.mouseScrollDelta.y;
+                zoom = Mathf.Clamp(zoom, 2.5f, 10f);
 
                 Vector3 sunToObjectPosition = (aimObject.transform.position - sunTransform.position).normalized;
                 float distanceBetweenObjectAndSun = Vector3.Distance(aimObject.transform.position, sunTransform.position);
                 distanceBetweenObjectAndSun += objectInfos.GetRadius() * zoom;
                 transform.position = sunTransform.position + (sunToObjectPosition * distanceBetweenObjectAndSun);
                 transform.LookAt(aimObject.transform.position);
-            }
-        }
 
-        if(Input.GetMouseButtonDown(01))
-        {
-            isObjectVisualized = false;
+                RotateAroundObject();
+            }
         }
     }
 
-    private void SetRotationAndMovement()
+    private void SetRotationAndMovement(ObjectInfos objectInfos)
     {
-        if (aimObject.transform.TryGetComponent<ObjectInfos>(out ObjectInfos objectInfos))
-        {
-            Vector3 direction = (aimObject.transform.position - transform.position).normalized;
-            initialRotation = transform.rotation;
-            toRotation = Quaternion.LookRotation(direction);
-            isRotating = true;
+        Vector3 direction = (aimObject.transform.position - transform.position).normalized;
+        initialRotation = transform.rotation;
+        toRotation = Quaternion.LookRotation(direction);
+        isRotating = true;
 
-            startPosition = transform.position;
-            Vector3 sunToObjectPosition = (aimObject.transform.position - sunTransform.position).normalized;
-            float distanceBetweenObjectAndSun = Vector3.Distance(aimObject.transform.position, sunTransform.position);
-            distanceBetweenObjectAndSun += objectInfos.GetRadius() * 3f;
-            destPosition = sunTransform.position + (sunToObjectPosition * distanceBetweenObjectAndSun);
-        }
+        startPosition = transform.position;
+        Vector3 sunToObjectPosition = (aimObject.transform.position - sunTransform.position).normalized;
+        float distanceBetweenObjectAndSun = Vector3.Distance(aimObject.transform.position, sunTransform.position);
+        distanceBetweenObjectAndSun += objectInfos.GetRadius() * 3f;
+        destPosition = sunTransform.position + (sunToObjectPosition * distanceBetweenObjectAndSun);
     }
 
     private void Rotate()
@@ -107,6 +111,7 @@ public class SelectObject : MonoBehaviour
 
     private void Move()
     {
+        Debug.Log("Move");
         movingProgress += moveSpeed * Time.deltaTime;
         transform.position = Vector3.Slerp(startPosition, destPosition, movingProgress);
         transform.LookAt(aimObject.transform.position);
@@ -118,5 +123,36 @@ public class SelectObject : MonoBehaviour
             isMovingToObject = false;
             isObjectVisualized = true;
         }
+    }
+
+    private void RotateAroundObject()
+    {
+        if (Input.GetKey(KeyCode.LeftArrow))
+        {
+            angleX += rotationSpeed * Time.deltaTime;
+        }
+        if (Input.GetKey(KeyCode.RightArrow))
+        {
+            angleX -= rotationSpeed * Time.deltaTime;
+        }
+        if (Input.GetKey(KeyCode.UpArrow))
+        {
+            angleY += rotationSpeed * Time.deltaTime;
+        }
+        if (Input.GetKey(KeyCode.DownArrow))
+        {
+            angleY -= rotationSpeed * Time.deltaTime;
+        }
+
+        transform.RotateAround(aimObject.transform.position, transform.up, angleX);
+        transform.RotateAround(aimObject.transform.position, transform.right, angleY);
+    }
+
+    void ResetValues()
+    {
+        isObjectVisualized = false;
+        angleX = 0f;
+        angleY = 0f;
+        zoom = initialZoom;
     }
 }
