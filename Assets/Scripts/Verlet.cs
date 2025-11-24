@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Verlet : MonoBehaviour
 {
-    [SerializeField] private Vector3 initialVelocity;
+    public Vector3 initialVelocity;
     public float mass;
     public GravitationalField gravitationalField;
 
