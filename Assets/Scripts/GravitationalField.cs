@@ -1,27 +1,27 @@
 using System.Collections.Generic;
-using System.Linq;
-using NUnit.Framework;
 using UnityEngine;
 
 public class GravitationalField : MonoBehaviour
 {
-    [SerializeField] private List<Verlet> objects = new List<Verlet>();
-    const float G = 6.67430e-11f; // Gravitational constant
+    [SerializeField] private List<Verlet> objects = new();
+    const float G = 6.67430e-11f;
 
-    public Vector3 ComputeTotalGravitationalAcceleration(Vector3 bodyPosition)
-    {   
+    public Vector3 ComputeTotalGravitationalAcceleration(Vector3 bodyPosition, GameObject toIgnore)
+    {
         Vector3 totalAcceleration = Vector3.zero;
 
-        foreach (var obj in objects)
+        foreach (Verlet obj in objects)
         {
-            if(obj.transform.position != bodyPosition)
-            {
-                Vector3 distance = obj.transform.position - bodyPosition;
-                float mass = obj.GetComponent<Verlet>().mass;
+          if(obj != null)
+          {
+              if (obj.gameObject != toIgnore)
+              {
+                  Vector3 distance = (obj.transform.position * obj.ua) - (bodyPosition * obj.ua);
 
-                Vector3 acceleration = G * mass * (distance / Mathf.Pow(distance.magnitude, 3));
-                totalAcceleration += acceleration;
-            }
+                  Vector3 acceleration = G * obj.mass * obj.ma * (distance / Mathf.Pow(distance.magnitude, 3));
+                  totalAcceleration += acceleration;
+              }
+          }
         }
         return totalAcceleration;
     }
