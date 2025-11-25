@@ -29,6 +29,6 @@ public class ObjectInfos : MonoBehaviour
     }
     public float GetRadius()
     {
-        return sphereCollider.radius;
+        return transform.localScale.x;
     }
 }

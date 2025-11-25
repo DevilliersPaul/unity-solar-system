@@ -19,7 +19,7 @@ public class SelectObject : MonoBehaviour
     [SerializeField] private Transform sunTransform = null;
 
     private bool isObjectVisualized = false;
-    public bool isMovingToObject = false;
+    [HideInInspector] public bool isMovingToObject = false;
 
     private float initialZoom = 3f;
     private float zoom = 0f;
@@ -54,7 +54,9 @@ public class SelectObject : MonoBehaviour
                     {
                         ResetValues();
                         aimObject = hit.collider.gameObject;
-                        SetRotationAndMovement(objectInfos);
+                        SetStartRotation();
+                        startPosition = transform.position;
+
                         isMovingToObject = true;
                     }
                 }
@@ -65,7 +67,12 @@ public class SelectObject : MonoBehaviour
             }
         }
 
-        if(isObjectVisualized)
+        if(isMovingToObject)
+        {
+            SetFinalDestination();
+        }
+
+        if (isObjectVisualized)
         {
             if (aimObject.transform.TryGetComponent<ObjectInfos>(out ObjectInfos objectInfos))
             {
@@ -75,6 +82,7 @@ public class SelectObject : MonoBehaviour
                 Vector3 sunToObjectPosition = (aimObject.transform.position - sunTransform.position).normalized;
                 float distanceBetweenObjectAndSun = Vector3.Distance(aimObject.transform.position, sunTransform.position);
                 distanceBetweenObjectAndSun += objectInfos.GetRadius() * zoom;
+                Debug.Log(objectInfos.GetRadius());
                 transform.position = sunTransform.position + (sunToObjectPosition * distanceBetweenObjectAndSun);
                 transform.LookAt(aimObject.transform.position);
 
@@ -83,18 +91,23 @@ public class SelectObject : MonoBehaviour
         }
     }
 
-    private void SetRotationAndMovement(ObjectInfos objectInfos)
+    private void SetFinalDestination()
+    {
+        if (aimObject.transform.TryGetComponent<ObjectInfos>(out ObjectInfos objectInfos))
+        {
+            Vector3 sunToObjectPosition = (aimObject.transform.position - sunTransform.position).normalized;
+            float distanceBetweenObjectAndSun = Vector3.Distance(aimObject.transform.position, sunTransform.position);
+            distanceBetweenObjectAndSun += objectInfos.GetRadius() * 3f;
+            destPosition = sunTransform.position + (sunToObjectPosition * distanceBetweenObjectAndSun);
+        }
+    }
+
+    private void SetStartRotation()
     {
         Vector3 direction = (aimObject.transform.position - transform.position).normalized;
         initialRotation = transform.rotation;
         toRotation = Quaternion.LookRotation(direction);
         isRotating = true;
-
-        startPosition = transform.position;
-        Vector3 sunToObjectPosition = (aimObject.transform.position - sunTransform.position).normalized;
-        float distanceBetweenObjectAndSun = Vector3.Distance(aimObject.transform.position, sunTransform.position);
-        distanceBetweenObjectAndSun += objectInfos.GetRadius() * 3f;
-        destPosition = sunTransform.position + (sunToObjectPosition * distanceBetweenObjectAndSun);
     }
 
     private void Rotate()
