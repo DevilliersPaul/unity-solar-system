@@ -30,7 +30,7 @@ public class Asteroid : MonoBehaviour
     private const float MinSp = 0;
     private const float MaxSp = 100;
     private const float MinMa = 1e-20f;
-    private const float MaxMa = 1.6e-4f;
+    private const float MaxMa = 1f;
     private const double EarthMassKg = 5.972e24;
     float xDir;
     float yDir;
@@ -50,13 +50,13 @@ public class Asteroid : MonoBehaviour
             sliderSpeed.minValue = MinSp;
             sliderSpeed.maxValue = MaxSp;
             sliderSpeed.wholeNumbers = false;
-            sliderSpeed.value = MinMa;
+            sliderSpeed.value = MinSp;
 
             sliderMass.onValueChanged.AddListener(OnSliderChangedMass);
             sliderSpeed.onValueChanged.AddListener(OnSliderChangedSpeed);
 
             OnSliderChangedMass(sliderMass.value);
-            OnSliderChangedSpeed(sliderMass.value);
+            OnSliderChangedSpeed(sliderSpeed.value);
         }
         createButton.onClick.AddListener(InstanciateAstre);
 
@@ -106,14 +106,14 @@ void InstanciateAstre()
         float t = (mRel - MinMa) / (MaxMa - MinMa);
         float sizeFactor = Mathf.Pow(t, 1f / 3f); // 0 a 1
         float minScale = 0.5f;
-        float maxScale = 3.0f;
+        float maxScale = 10.0f;
         float finalScale = Mathf.Lerp(minScale, maxScale, sizeFactor);
 
         asteroidInstance.transform.localScale = baseScale * finalScale;
 
         Debug.Log("massMa=" + massMa + " scale=" + asteroidInstance.transform.localScale);
         info.mass = massMa;
-        info.initialVelocity= new Vector3(xDir * speedKm * info.va,yDir * speedKm * info.va, zDir * speedKm * info.va);
+        info.initialVelocity= new Vector3(xDir * speedKm,yDir * speedKm, zDir * speedKm);
         info.gravitationalField = gravitationelManager;
         info.gravitationalField.RegisterObject(info);  
     }
