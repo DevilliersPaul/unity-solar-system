@@ -32,7 +32,6 @@ public class VectorialField : MonoBehaviour
         sun = GameObject.Find("Sun");
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (!displayField)

@@ -7,7 +7,6 @@ public class Verlet : MonoBehaviour
     public float mass;
     public GravitationalField gravitationalField;
 
-
     private Vector3 previousAcc = Vector3.zero;
     private Vector3 currentAcc = Vector3.zero;
 
