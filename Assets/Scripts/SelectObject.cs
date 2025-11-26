@@ -27,9 +27,19 @@ public class SelectObject : MonoBehaviour
     private float angleY = 0f;
     [SerializeField] private float rotationSpeed = 30f;
 
+    private bool freeLook = true;
+
+    private Vector3 mousePosition = Vector3.zero;
+
+    [SerializeField] private float freeLookCameraSensitivity = 50f;
+    [SerializeField] private float freeLookCameraSpeed = 1f;
+
+    private float angleRotX = 0f;
+    private float angleRotY = 0f;
+
     private void Start()
     {
-        zoom = initialZoom;        
+        zoom = initialZoom;
     }
 
     private void Update()
@@ -45,7 +55,7 @@ public class SelectObject : MonoBehaviour
 
         if (!isRotating && !isMoving)
         {
-            if (Input.GetMouseButtonDown(0))
+            if (Input.GetMouseButtonUp(0))
             {
                 RaycastHit hit;
                 if (Physics.Raycast(Camera.main.ScreenPointToRay(Input.mousePosition), out hit))
@@ -56,8 +66,8 @@ public class SelectObject : MonoBehaviour
                         aimObject = hit.collider.gameObject;
                         SetStartRotation();
                         startPosition = transform.position;
-
                         isMovingToObject = true;
+                        freeLook = false;
                     }
                 }
                 else
@@ -86,6 +96,42 @@ public class SelectObject : MonoBehaviour
                 transform.LookAt(aimObject.transform.position);
 
                 RotateAroundObject();
+            }
+        }
+
+        if(freeLook)
+        {
+            if (Input.GetMouseButtonDown(0))
+            {
+                mousePosition = Camera.main.ScreenToViewportPoint(Input.mousePosition);
+                angleRotX = transform.rotation.eulerAngles.x;
+                angleRotY = transform.rotation.eulerAngles.y;
+            }
+            if (Input.GetMouseButton(0))
+            {
+                Vector3 newMousePosition = Camera.main.ScreenToViewportPoint(Input.mousePosition);
+                Vector3 mousePositionDiff = newMousePosition - mousePosition;
+                angleRotX += -mousePositionDiff.y * freeLookCameraSensitivity;
+                angleRotY += mousePositionDiff.x * freeLookCameraSensitivity;
+                transform.rotation = Quaternion.Euler(angleRotX, angleRotY, 0f);
+                mousePosition = newMousePosition;
+            }
+
+            if(Input.GetKey(KeyCode.W))
+            {
+                transform.Translate(Vector3.forward * freeLookCameraSpeed * Time.deltaTime);
+            }
+            if (Input.GetKey(KeyCode.S))
+            {
+                transform.Translate(Vector3.back * freeLookCameraSpeed * Time.deltaTime);
+            }
+            if (Input.GetKey(KeyCode.A))
+            {
+                transform.Translate(Vector3.left * freeLookCameraSpeed * Time.deltaTime);
+            }
+            if (Input.GetKey(KeyCode.D))
+            {
+                transform.Translate(Vector3.right * freeLookCameraSpeed * Time.deltaTime);
             }
         }
     }
@@ -165,5 +211,6 @@ public class SelectObject : MonoBehaviour
         angleX = 0f;
         angleY = 0f;
         zoom = initialZoom;
+        freeLook = true;
     }
 }

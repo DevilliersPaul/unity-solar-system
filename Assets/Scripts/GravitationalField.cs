@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class GravitationalField : MonoBehaviour
@@ -16,28 +17,9 @@ public class GravitationalField : MonoBehaviour
             {
                 if (obj.gameObject != toIgnore)
                 {
-                    double distanceX, distanceY, distanceZ;
-                    double accelerationX, accelerationY, accelerationZ;
+                    Vector3 distance = (obj.transform.position * obj.ua) - (bodyPosition * obj.ua);
 
-                    distanceX = (obj.transform.position.x * obj.ua) - (bodyPosition.x * obj.ua);
-                    distanceY = (obj.transform.position.y * obj.ua) - (bodyPosition.y * obj.ua);
-                    distanceZ = (obj.transform.position.z * obj.ua) - (bodyPosition.z * obj.ua);
-
-                    Vector3 distance = new Vector3((float)distanceX, (float)distanceY, (float)distanceZ);
-
-                    double distanceTestX = distanceX / Mathf.Pow(distance.magnitude, 3);
-                    double distanceTestY = distanceY / Mathf.Pow(distance.magnitude, 3);
-                    double distanceTestZ = distanceZ / Mathf.Pow(distance.magnitude, 3);
-
-                    accelerationX = G * obj.mass * obj.ma * distanceTestX;
-                    accelerationY = G * obj.mass * obj.ma * distanceTestY;
-                    accelerationZ = G * obj.mass * obj.ma * distanceTestZ;
-
-                   // Debug.Log("accelerationX : " + (float)accelerationX);
-                   // Debug.Log("accelerationY : " + (float)accelerationY);
-                   // Debug.Log("accelerationZ : " + (float)accelerationZ);
-
-                    Vector3 acceleration = new Vector3((float)accelerationX, (float)accelerationY, (float)accelerationZ);
+                    Vector3 acceleration = (float)G * obj.mass * obj.ma * (distance / Mathf.Pow(distance.magnitude, 3));
 
                     totalAcceleration += acceleration;
                 }
@@ -81,7 +63,6 @@ public class GravitationalField : MonoBehaviour
         }
 
         Vector3 totalAcceleration = new Vector3((float)(accelerationX * 10e2), (float)(accelerationY * 10e2), (float)(accelerationZ * 10e2));
-        //Debug.Log("result : " +  totalAcceleration);
         return totalAcceleration;
     }
 
