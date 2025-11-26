@@ -795,13 +795,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.2804922, y: 0.21522936, z: -0.05536847, w: 0.93377453}
+  m_LocalRotation: {x: 0.27806792, y: 0.25218126, z: -0.06647759, w: 0.92448014}
   m_LocalPosition: {x: -0.34000003, y: 0.45700002, z: -0.8329999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 33.207, y: 26.313, z: 1.187}
+  m_LocalEulerAnglesHint: {x: 33.207, y: 30.87, z: 1.187}
 --- !u!114 &330585547
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -863,6 +863,8 @@ MonoBehaviour:
   sunTransform: {fileID: 1255983205}
   isMovingToObject: 0
   rotationSpeed: 30
+  freeLookCameraSensitivity: 100
+  freeLookCameraSpeed: 1
 --- !u!1 &437088131
 GameObject:
   m_ObjectHideFlags: 0
