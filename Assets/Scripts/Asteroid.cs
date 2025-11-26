@@ -1,20 +1,25 @@
 ﻿using System;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 public class Asteroid : MonoBehaviour
 {
-    public GameObject asteroid;
+
+    public GameObject PosUI;
+    public GameObject DirUI;
     public Slider sliderMass;
     public TextMeshProUGUI sliderMassValueText;
     public Slider sliderSpeed;
     public TextMeshProUGUI sliderSpeedValueText;
     public Button createButton;
-    public Toggle togglePos;
     public Toggle toggleDirX;
     public Toggle toggleDirY;
     public Toggle toggleDirZ;
+    public Toggle toggleUseCamPos;
+    public Toggle toggleUseCamDir;
     public GameObject cameraScene;
     public GameObject posX;
     public GameObject posY;
@@ -26,6 +31,8 @@ public class Asteroid : MonoBehaviour
     public float speedKm;
     private double massKg;
     private float massMa;
+    private bool isPosTog;
+    private bool isDirTog;
 
     private const float MinSp = 0;
     private const float MaxSp = 100;
@@ -63,10 +70,39 @@ public class Asteroid : MonoBehaviour
         toggleDirX.onValueChanged.AddListener(OnToggleX);
         toggleDirY.onValueChanged.AddListener(OnToggleY);
         toggleDirZ.onValueChanged.AddListener(OnToggleZ);
+        toggleUseCamPos.onValueChanged.AddListener(SwitchUsePos);
+        toggleUseCamDir.onValueChanged.AddListener(SwitchUseDir);
 
     }
-
-void OnToggleX(bool state)
+    void SwitchUseDir(bool state)
+    {
+        if (state)
+        {
+            DirUI.SetActive(false);
+            isDirTog = true;
+        }
+        else
+        {
+            DirUI.SetActive(true);
+            isDirTog = false;
+        }
+       
+    }
+    void SwitchUsePos(bool state)
+    {
+        if (state) 
+        {
+            PosUI.SetActive(false);
+            isPosTog= true;
+        }
+        else
+        {
+            PosUI.SetActive(true);
+            isPosTog = false;
+        }
+     
+    }
+   void OnToggleX(bool state)
 {
         Debug.Log(state);
         if (state)
@@ -113,7 +149,14 @@ void InstanciateAstre()
 
         Debug.Log("massMa=" + massMa + " scale=" + asteroidInstance.transform.localScale);
         info.mass = massMa;
-        info.initialVelocity= new Vector3(xDir * speedKm,yDir * speedKm, zDir * speedKm);
+        if (isDirTog)
+        {
+            info.initialVelocity = new Vector3(xDir * speedKm, yDir * speedKm, zDir * speedKm);
+        }
+        else 
+        {
+            info.initialVelocity = new Vector3(xDir * speedKm, yDir * speedKm, zDir * speedKm);
+        }
         info.gravitationalField = gravitationelManager;
         info.gravitationalField.RegisterObject(info);  
     }
@@ -136,6 +179,10 @@ void InstanciateAstre()
         if (int.TryParse(textPosZ, out pZ))
         {
             Debug.Log("Pos Z = " + pZ);
+        }
+        if (isPosTog)
+        {
+           return new Vector3(pX, pY, pZ);
         }
         return new Vector3(pX, pY, pZ);
     }
