@@ -3,11 +3,9 @@ using UnityEngine;
 
 public class Verlet : MonoBehaviour
 {
-    [SerializeField] private Vector3 initialVelocity;
+    public Vector3 initialVelocity;
     public float mass;
     public GravitationalField gravitationalField;
-    public SelectObject selectObj;
-
 
     private Vector3 previousAcc = Vector3.zero;
     private Vector3 currentAcc = Vector3.zero;

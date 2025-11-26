@@ -43,14 +43,14 @@ public class SelectObject : MonoBehaviour
             Move();
         }
 
-        if(!isRotating && !isMoving)
+        if (!isRotating && !isMoving)
         {
             if (Input.GetMouseButtonDown(0))
             {
                 RaycastHit hit;
                 if (Physics.Raycast(Camera.main.ScreenPointToRay(Input.mousePosition), out hit))
                 {
-                    if (hit.transform.TryGetComponent<ObjectInfos>(out ObjectInfos objectInfos))
+                    if (hit.transform.GetComponent<SphereCollider>())
                     {
                         ResetValues();
                         aimObject = hit.collider.gameObject;
@@ -67,22 +67,21 @@ public class SelectObject : MonoBehaviour
             }
         }
 
-        if(isMovingToObject)
+        if (isMovingToObject)
         {
             SetFinalDestination();
         }
 
         if (isObjectVisualized)
         {
-            if (aimObject.transform.TryGetComponent<ObjectInfos>(out ObjectInfos objectInfos))
+            if (aimObject.transform.GetComponent<SphereCollider>())
             {
                 zoom -= Input.mouseScrollDelta.y;
                 zoom = Mathf.Clamp(zoom, 2.5f, 10f);
 
                 Vector3 sunToObjectPosition = (aimObject.transform.position - sunTransform.position).normalized;
                 float distanceBetweenObjectAndSun = Vector3.Distance(aimObject.transform.position, sunTransform.position);
-                distanceBetweenObjectAndSun += objectInfos.GetRadius() * zoom;
-                Debug.Log(objectInfos.GetRadius());
+                distanceBetweenObjectAndSun += aimObject.transform.localScale.x * zoom;
                 transform.position = sunTransform.position + (sunToObjectPosition * distanceBetweenObjectAndSun);
                 transform.LookAt(aimObject.transform.position);
 
@@ -93,11 +92,11 @@ public class SelectObject : MonoBehaviour
 
     private void SetFinalDestination()
     {
-        if (aimObject.transform.TryGetComponent<ObjectInfos>(out ObjectInfos objectInfos))
+        if (aimObject.transform.GetComponent<SphereCollider>())
         {
             Vector3 sunToObjectPosition = (aimObject.transform.position - sunTransform.position).normalized;
             float distanceBetweenObjectAndSun = Vector3.Distance(aimObject.transform.position, sunTransform.position);
-            distanceBetweenObjectAndSun += objectInfos.GetRadius() * 3f;
+            distanceBetweenObjectAndSun += aimObject.transform.localScale.x * 3f;
             destPosition = sunTransform.position + (sunToObjectPosition * distanceBetweenObjectAndSun);
         }
     }
@@ -124,7 +123,6 @@ public class SelectObject : MonoBehaviour
 
     private void Move()
     {
-        Debug.Log("Move");
         movingProgress += moveSpeed * Time.deltaTime;
         transform.position = Vector3.Slerp(startPosition, destPosition, movingProgress);
         transform.LookAt(aimObject.transform.position);

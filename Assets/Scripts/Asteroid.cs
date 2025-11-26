@@ -1,5 +1,6 @@
 ﻿using System;
 using TMPro;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 public class Asteroid : MonoBehaviour
@@ -11,22 +12,29 @@ public class Asteroid : MonoBehaviour
     public TextMeshProUGUI sliderSpeedValueText;
     public Button createButton;
     public Toggle togglePos;
+    public Toggle toggleDirX;
+    public Toggle toggleDirY;
+    public Toggle toggleDirZ;
     public GameObject cameraScene;
     public GameObject posX;
     public GameObject posY;
     public GameObject posZ;
-    public GameObject asteroidPrefab; 
+    public GameObject asteroidPrefab;
     private GameObject asteroidInstance;
+    public GravitationalField gravitationelManager;
     public int mass;
-    public double speedKm;
+    public float speedKm;
     private double massKg;
     private float massMa;
 
     private const float MinSp = 0;
     private const float MaxSp = 100;
     private const float MinMa = 1e-20f;
-    private const float MaxMa = 1.6e-4f;
+    private const float MaxMa = 1f;
     private const double EarthMassKg = 5.972e24;
+    float xDir;
+    float yDir;
+    float zDir;
 
     void Start()
     {
@@ -42,20 +50,55 @@ public class Asteroid : MonoBehaviour
             sliderSpeed.minValue = MinSp;
             sliderSpeed.maxValue = MaxSp;
             sliderSpeed.wholeNumbers = false;
-            sliderSpeed.value = MinMa;
+            sliderSpeed.value = MinSp;
 
             sliderMass.onValueChanged.AddListener(OnSliderChangedMass);
             sliderSpeed.onValueChanged.AddListener(OnSliderChangedSpeed);
 
             OnSliderChangedMass(sliderMass.value);
-            OnSliderChangedSpeed(sliderMass.value);
+            OnSliderChangedSpeed(sliderSpeed.value);
         }
         createButton.onClick.AddListener(InstanciateAstre);
+
+        toggleDirX.onValueChanged.AddListener(OnToggleX);
+        toggleDirY.onValueChanged.AddListener(OnToggleY);
+        toggleDirZ.onValueChanged.AddListener(OnToggleZ);
+
     }
-    void InstanciateAstre()
+
+void OnToggleX(bool state)
+{
+        Debug.Log(state);
+        if (state)
+            xDir = 1;
+        else
+            xDir = 0;
+}
+
+void OnToggleY(bool state)
+{
+        Debug.Log(state);
+        if (state)
+            yDir = 1;
+        else
+            yDir = 0;
+
+}
+
+void OnToggleZ(bool state)
+{
+        Debug.Log(state);
+        if (state)
+            zDir = 1;
+        else
+            zDir = 0;
+}
+void InstanciateAstre()
     {
         Debug.Log("asteroid Created!");
         asteroidInstance = Instantiate(asteroidPrefab);
+        Verlet info = asteroidInstance.AddComponent<Verlet>();
+
         asteroidInstance.transform.localPosition = NewAsteroidPos();
         Vector3 baseScale = asteroidInstance.transform.localScale;
 
@@ -63,12 +106,16 @@ public class Asteroid : MonoBehaviour
         float t = (mRel - MinMa) / (MaxMa - MinMa);
         float sizeFactor = Mathf.Pow(t, 1f / 3f); // 0 a 1
         float minScale = 0.5f;
-        float maxScale = 3.0f;
+        float maxScale = 10.0f;
         float finalScale = Mathf.Lerp(minScale, maxScale, sizeFactor);
 
         asteroidInstance.transform.localScale = baseScale * finalScale;
 
         Debug.Log("massMa=" + massMa + " scale=" + asteroidInstance.transform.localScale);
+        info.mass = massMa;
+        info.initialVelocity= new Vector3(xDir * speedKm,yDir * speedKm, zDir * speedKm);
+        info.gravitationalField = gravitationelManager;
+        info.gravitationalField.RegisterObject(info);  
     }
     Vector3 NewAsteroidPos()
     {
