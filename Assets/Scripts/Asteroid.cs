@@ -15,6 +15,8 @@ public class Asteroid : MonoBehaviour
     public Toggle toggleDirX;
     public Toggle toggleDirY;
     public Toggle toggleDirZ;
+    public Toggle toggleUseCamPos;
+    public Toggle toggleUseCamDir;
     public GameObject cameraScene;
     public GameObject posX;
     public GameObject posY;
