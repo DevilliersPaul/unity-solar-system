@@ -2,40 +2,37 @@ using UnityEngine;
 
 public class SelectObject : MonoBehaviour
 {
-    [Min(1f)] [SerializeField] private float moveSpeed = 1f;
-    [Min(1f)] [SerializeField] private float rotateSpeed = 1f;
+    [SerializeField] private Transform sunTransform = null;
+    [SerializeField] private float freeLookCameraSensitivity = 50f;
+    [SerializeField] private float freeLookCameraSpeed = 1f;
+    [SerializeField] private float rotationSpeed = 30f;
+    [SerializeField] private float rotateSpeed = 1f;
+    [SerializeField] private float moveSpeed = 1f;
 
-    private bool isMoving = false;
-    private float movingProgress = 0f;
+    private GameObject aimObject = null;
+
+    private Quaternion initialRotation = Quaternion.identity;
+    private Quaternion toRotation = Quaternion.identity;
+
+    private Vector3 mousePosition = Vector3.zero;
     private Vector3 startPosition = Vector3.zero;
     private Vector3 destPosition = Vector3.zero;
 
-    private bool isRotating = false;
-    private Quaternion toRotation = Quaternion.identity;
-    private Quaternion initialRotation = Quaternion.identity;
-    private float rotationProgress = 0f;
-
-    private GameObject aimObject = null;
-    [SerializeField] private Transform sunTransform = null;
-
+    private bool isMoving = false;
+    private bool isMovingToObject = false;
     private bool isObjectVisualized = false;
-    [HideInInspector] public bool isMovingToObject = false;
+    private bool isRotating = false;
+    private bool freeLook = true;
 
+    private float movingProgress = 0f;
+    private float rotationProgress = 0f;
     private float initialZoom = 3f;
     private float zoom = 0f;
     private float angleX = 0f;
     private float angleY = 0f;
-    [SerializeField] private float rotationSpeed = 30f;
-
-    private bool freeLook = true;
-
-    private Vector3 mousePosition = Vector3.zero;
-
-    [SerializeField] private float freeLookCameraSensitivity = 50f;
-    [SerializeField] private float freeLookCameraSpeed = 1f;
-
     private float angleRotX = 0f;
     private float angleRotY = 0f;
+
 
     private void Start()
     {
