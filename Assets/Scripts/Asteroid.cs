@@ -42,9 +42,11 @@ public class Asteroid : MonoBehaviour
     float xDir;
     float yDir;
     float zDir;
+    Camera cam;
 
     void Start()
     {
+        cam = Camera.main;
         sliderMassValueText.text = "Mass: " + mass;
         sliderSpeedValueText.text = "Speed: " + speedKm;
         if (sliderMass != null)
@@ -72,6 +74,15 @@ public class Asteroid : MonoBehaviour
         toggleDirZ.onValueChanged.AddListener(OnToggleZ);
         toggleUseCamPos.onValueChanged.AddListener(SwitchUsePos);
         toggleUseCamDir.onValueChanged.AddListener(SwitchUseDir);
+
+    }
+    public Vector3 GetCamera()
+    {
+           Vector3 camPos = cam.transform.position;
+           Vector3 camDir = cam.transform.forward;
+           Vector3 spawnPos = cam.transform.position + cam.transform.forward * 1f;
+           return spawnPos;
+
 
     }
     void SwitchUseDir(bool state)
@@ -151,7 +162,7 @@ void InstanciateAstre()
         info.mass = massMa;
         if (isDirTog)
         {
-            info.initialVelocity = new Vector3(xDir * speedKm, yDir * speedKm, zDir * speedKm);
+            info.initialVelocity = cam.transform.forward * speedKm;
         }
         else 
         {
@@ -182,7 +193,7 @@ void InstanciateAstre()
         }
         if (isPosTog)
         {
-           return new Vector3(pX, pY, pZ);
+           return GetCamera();
         }
         return new Vector3(pX, pY, pZ);
     }
