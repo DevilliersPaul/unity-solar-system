@@ -654,10 +654,13 @@ PrefabInstance:
       addedObject: {fileID: 309091983}
     - targetCorrespondingSourceObject: {fileID: 1377197793697218, guid: b4201d402613a4464b35c805dafcca62, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 309091987}
+      addedObject: {fileID: 309091995}
     - targetCorrespondingSourceObject: {fileID: 1377197793697218, guid: b4201d402613a4464b35c805dafcca62, type: 3}
       insertIndex: -1
       addedObject: {fileID: 309091991}
+    - targetCorrespondingSourceObject: {fileID: 1377197793697218, guid: b4201d402613a4464b35c805dafcca62, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 309091987}
   m_SourcePrefab: {fileID: 100100000, guid: b4201d402613a4464b35c805dafcca62, type: 3}
 --- !u!1 &309091982 stripped
 GameObject:
@@ -676,14 +679,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b63e3e7eb13e0c143a36c0598c8ceeb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Verlet
-  initialVelocity: {x: 0, y: 0, z: 9.141}
   mass: 95.18754
-  gravitationalField: {fileID: 1650175569}
+  initialVelocity: {x: 0, y: 0, z: 9.141}
   positionMultiplier: 1
   trailTime: 40
-  ua: 1.4959786e+11
-  ma: 5.972e+24
-  va: 1000
 --- !u!96 &309091987
 TrailRenderer:
   serializedVersion: 3
@@ -817,6 +816,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlanetLocalRotation
   speed: 100
   rotAxis: {x: 1, y: 1, z: 1}
+--- !u!114 &309091995
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 309091982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cec860776b3f2bc44abebff2af38892b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VectorialField
+  ignoreSun: 1
+  displayField: 1
+  field3D: 0
+  density: 7
+  size: 4
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -1274,14 +1290,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b63e3e7eb13e0c143a36c0598c8ceeb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Verlet
-  initialVelocity: {x: 0, y: 0, z: 12.448}
   mass: 317.91693
-  gravitationalField: {fileID: 1650175569}
+  initialVelocity: {x: 0, y: 0, z: 12.448}
   positionMultiplier: 1.2
   trailTime: 20
-  ua: 1.4959786e+11
-  ma: 5.972e+24
-  va: 1000
 --- !u!96 &585637750
 TrailRenderer:
   serializedVersion: 3
@@ -1415,6 +1427,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlanetLocalRotation
   speed: 100
   rotAxis: {x: 1, y: 1, z: 1}
+--- !u!114 &585637758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 585637745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cec860776b3f2bc44abebff2af38892b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VectorialField
+  ignoreSun: 1
+  displayField: 1
+  field3D: 0
+  density: 7
+  size: 4
 --- !u!1 &591883950
 GameObject:
   m_ObjectHideFlags: 0
@@ -1938,13 +1967,16 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1856687845478954, guid: ab152f61198d54532ae39108e616ff59, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 702897170}
-    - targetCorrespondingSourceObject: {fileID: 1856687845478954, guid: ab152f61198d54532ae39108e616ff59, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 702897166}
     - targetCorrespondingSourceObject: {fileID: 1856687845478954, guid: ab152f61198d54532ae39108e616ff59, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 702897178}
+    - targetCorrespondingSourceObject: {fileID: 1856687845478954, guid: ab152f61198d54532ae39108e616ff59, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 702897174}
+    - targetCorrespondingSourceObject: {fileID: 1856687845478954, guid: ab152f61198d54532ae39108e616ff59, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 702897170}
   m_SourcePrefab: {fileID: 100100000, guid: ab152f61198d54532ae39108e616ff59, type: 3}
 --- !u!1 &702897165 stripped
 GameObject:
@@ -1963,14 +1995,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b63e3e7eb13e0c143a36c0598c8ceeb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Verlet
-  initialVelocity: {x: 0, y: 0, z: 38.86}
   mass: 0.05527629
-  gravitationalField: {fileID: 1650175569}
+  initialVelocity: {x: 0, y: 0, z: 38.86}
   positionMultiplier: 2
   trailTime: 1
-  ua: 1.4959786e+11
-  ma: 5.972e+24
-  va: 1000
 --- !u!96 &702897170
 TrailRenderer:
   serializedVersion: 3
@@ -2104,6 +2132,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlanetLocalRotation
   speed: 100
   rotAxis: {x: 1, y: 1, z: 1}
+--- !u!114 &702897178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 702897165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cec860776b3f2bc44abebff2af38892b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VectorialField
+  ignoreSun: 1
+  displayField: 1
+  field3D: 0
+  density: 7
+  size: 4
 --- !u!1 &776261662
 GameObject:
   m_ObjectHideFlags: 0
@@ -2980,10 +3025,13 @@ PrefabInstance:
       addedObject: {fileID: 980312153}
     - targetCorrespondingSourceObject: {fileID: 1014736895960144, guid: c91342f6e3afc48fd958056404ead345, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 980312157}
+      addedObject: {fileID: 980312165}
     - targetCorrespondingSourceObject: {fileID: 1014736895960144, guid: c91342f6e3afc48fd958056404ead345, type: 3}
       insertIndex: -1
       addedObject: {fileID: 980312161}
+    - targetCorrespondingSourceObject: {fileID: 1014736895960144, guid: c91342f6e3afc48fd958056404ead345, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 980312157}
   m_SourcePrefab: {fileID: 100100000, guid: c91342f6e3afc48fd958056404ead345, type: 3}
 --- !u!1 &980312152 stripped
 GameObject:
@@ -3002,14 +3050,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b63e3e7eb13e0c143a36c0598c8ceeb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Verlet
-  initialVelocity: {x: 0, y: 0, z: 6.486432}
   mass: 14.536169
-  gravitationalField: {fileID: 1650175569}
+  initialVelocity: {x: 0, y: 0, z: 6.486432}
   positionMultiplier: 0.7
   trailTime: 60
-  ua: 1.4959786e+11
-  ma: 5.972e+24
-  va: 1000
 --- !u!96 &980312157
 TrailRenderer:
   serializedVersion: 3
@@ -3143,6 +3187,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlanetLocalRotation
   speed: 100
   rotAxis: {x: 1, y: 1, z: 1}
+--- !u!114 &980312165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 980312152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cec860776b3f2bc44abebff2af38892b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VectorialField
+  ignoreSun: 1
+  displayField: 1
+  field3D: 0
+  density: 7
+  size: 4
 --- !u!1 &1082089657
 GameObject:
   m_ObjectHideFlags: 0
@@ -3229,6 +3290,94 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 1
+--- !u!1 &1104700045
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1104700048}
+  - component: {fileID: 1104700047}
+  - component: {fileID: 1104700046}
+  - component: {fileID: 1104700049}
+  m_Layer: 0
+  m_Name: SolarSystemManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1104700046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1104700045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09b053cebd721f141ac3ae43dbbbdfa1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GravitationalField
+--- !u!114 &1104700047
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1104700045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82542fb0481d93a48bd5d75e48d85bdd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SolarSystemManager
+  timeStep: 3600
+  astronomicUnit: 1.4959786e+11
+  astronomicMass: 5.972e+24
+  astronomicVelocity: 1000
+  astralObjects:
+  - {fileID: 1255983203}
+  - {fileID: 702897166}
+  - {fileID: 1521082159}
+  - {fileID: 1576867745}
+  - {fileID: 1651491193}
+  - {fileID: 585637746}
+  - {fileID: 309091983}
+  - {fileID: 980312153}
+  - {fileID: 1123287720}
+  gravitationalField: {fileID: 0}
+  vectorPool: {fileID: 0}
+--- !u!4 &1104700048
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1104700045}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1104700049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1104700045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d8a63fa3a5143e4d9f14c17b89ac601, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectPool
+  poolSize: 1000
+  prefab: {fileID: 1197862783060734803, guid: 939b6d71a2498684c9e8b2e1978b2378, type: 3}
 --- !u!1 &1113233644
 GameObject:
   m_ObjectHideFlags: 0
@@ -3396,10 +3545,13 @@ PrefabInstance:
       addedObject: {fileID: 1123287720}
     - targetCorrespondingSourceObject: {fileID: 1610884164528438, guid: 5d1442ad8c11442988e0eca5d8af73f0, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1123287724}
+      addedObject: {fileID: 1123287732}
     - targetCorrespondingSourceObject: {fileID: 1610884164528438, guid: 5d1442ad8c11442988e0eca5d8af73f0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1123287728}
+    - targetCorrespondingSourceObject: {fileID: 1610884164528438, guid: 5d1442ad8c11442988e0eca5d8af73f0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1123287724}
   m_SourcePrefab: {fileID: 100100000, guid: 5d1442ad8c11442988e0eca5d8af73f0, type: 3}
 --- !u!1 &1123287719 stripped
 GameObject:
@@ -3418,14 +3570,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b63e3e7eb13e0c143a36c0598c8ceeb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Verlet
-  initialVelocity: {x: 0, y: 0, z: 5.3861}
   mass: 17.151709
-  gravitationalField: {fileID: 1650175569}
+  initialVelocity: {x: 0, y: 0, z: 5.3861}
   positionMultiplier: 0.7
   trailTime: 80
-  ua: 1.4959786e+11
-  ma: 5.972e+24
-  va: 1000
 --- !u!96 &1123287724
 TrailRenderer:
   serializedVersion: 3
@@ -3559,6 +3707,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlanetLocalRotation
   speed: 100
   rotAxis: {x: 1, y: 1, z: 1}
+--- !u!114 &1123287732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1123287719}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cec860776b3f2bc44abebff2af38892b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VectorialField
+  ignoreSun: 1
+  displayField: 1
+  field3D: 0
+  density: 7
+  size: 4
 --- !u!1 &1154228053
 GameObject:
   m_ObjectHideFlags: 0
@@ -3963,19 +4128,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b63e3e7eb13e0c143a36c0598c8ceeb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Verlet
-  initialVelocity: {x: 0, y: 0, z: 0}
   mass: 332970.53
-  gravitationalField: {fileID: 1650175569}
+  initialVelocity: {x: 0, y: 0, z: 0}
   positionMultiplier: 1
   trailTime: 0
-  ua: 1.4959786e+11
-  ma: 5.972e+24
-  va: 1000
 --- !u!4 &1255983205 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1229251971759408710, guid: 5f776740c447e45afb25edbca842de92, type: 3}
   m_PrefabInstance: {fileID: 1996825855}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1255983207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1255983200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cec860776b3f2bc44abebff2af38892b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VectorialField
+  ignoreSun: 1
+  displayField: 1
+  field3D: 0
+  density: 7
+  size: 4
 --- !u!1 &1259352567
 GameObject:
   m_ObjectHideFlags: 0
@@ -5056,10 +5234,13 @@ PrefabInstance:
       addedObject: {fileID: 1521082159}
     - targetCorrespondingSourceObject: {fileID: 1647581975099426, guid: 835acc1a9ebe24c0fa3854c99346f9cd, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1521082163}
+      addedObject: {fileID: 1521082171}
     - targetCorrespondingSourceObject: {fileID: 1647581975099426, guid: 835acc1a9ebe24c0fa3854c99346f9cd, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1521082167}
+    - targetCorrespondingSourceObject: {fileID: 1647581975099426, guid: 835acc1a9ebe24c0fa3854c99346f9cd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1521082163}
   m_SourcePrefab: {fileID: 100100000, guid: 835acc1a9ebe24c0fa3854c99346f9cd, type: 3}
 --- !u!1 &1521082158 stripped
 GameObject:
@@ -5078,14 +5259,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b63e3e7eb13e0c143a36c0598c8ceeb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Verlet
-  initialVelocity: {x: 0, y: 0, z: 34.7895}
   mass: 0.8150536
-  gravitationalField: {fileID: 1650175569}
+  initialVelocity: {x: 0, y: 0, z: 34.7895}
   positionMultiplier: 2
   trailTime: 1.4
-  ua: 1.4959786e+11
-  ma: 5.972e+24
-  va: 1000
 --- !u!96 &1521082163
 TrailRenderer:
   serializedVersion: 3
@@ -5219,6 +5396,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlanetLocalRotation
   speed: 100
   rotAxis: {x: 1, y: 1, z: 1}
+--- !u!114 &1521082171
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1521082158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cec860776b3f2bc44abebff2af38892b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VectorialField
+  ignoreSun: 1
+  displayField: 1
+  field3D: 0
+  density: 7
+  size: 4
 --- !u!1 &1575223550
 GameObject:
   m_ObjectHideFlags: 0
@@ -5380,19 +5574,16 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1733945558841920, guid: 300f80108a63f48618cb4a1c8b8c1e86, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1576867749}
-    - targetCorrespondingSourceObject: {fileID: 1733945558841920, guid: 300f80108a63f48618cb4a1c8b8c1e86, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1576867745}
     - targetCorrespondingSourceObject: {fileID: 1733945558841920, guid: 300f80108a63f48618cb4a1c8b8c1e86, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1576867750}
+      addedObject: {fileID: 1576867762}
     - targetCorrespondingSourceObject: {fileID: 1733945558841920, guid: 300f80108a63f48618cb4a1c8b8c1e86, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1576867754}
     - targetCorrespondingSourceObject: {fileID: 1733945558841920, guid: 300f80108a63f48618cb4a1c8b8c1e86, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1576867758}
+      addedObject: {fileID: 1576867749}
   m_SourcePrefab: {fileID: 100100000, guid: 300f80108a63f48618cb4a1c8b8c1e86, type: 3}
 --- !u!1 &1576867744 stripped
 GameObject:
@@ -5411,14 +5602,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b63e3e7eb13e0c143a36c0598c8ceeb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Verlet
-  initialVelocity: {x: 0, y: 0, z: 29.291}
   mass: 1.0002679
-  gravitationalField: {fileID: 1650175569}
+  initialVelocity: {x: 0, y: 0, z: 29.291}
   positionMultiplier: 2
   trailTime: 2
-  ua: 1.4959786e+11
-  ma: 5.972e+24
-  va: 1000
 --- !u!96 &1576867749
 TrailRenderer:
   serializedVersion: 3
@@ -5538,22 +5725,6 @@ TrailRenderer:
   m_Autodestruct: 1
   m_Emitting: 1
   m_ApplyActiveColorSpace: 0
---- !u!114 &1576867750
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1576867744}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cec860776b3f2bc44abebff2af38892b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VectorialField
-  displayField: 0
-  field3D: 0
-  density: 2
-  size: 0
 --- !u!114 &1576867754
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5568,7 +5739,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlanetLocalRotation
   speed: 100
   rotAxis: {x: 1, y: 1, z: 1}
---- !u!114 &1576867758
+--- !u!114 &1576867762
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5577,11 +5748,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 1576867744}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5d8a63fa3a5143e4d9f14c17b89ac601, type: 3}
+  m_Script: {fileID: 11500000, guid: cec860776b3f2bc44abebff2af38892b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObjectPool
-  poolSize: 10
-  prefab: {fileID: 1197862783060734803, guid: 939b6d71a2498684c9e8b2e1978b2378, type: 3}
+  m_EditorClassIdentifier: Assembly-CSharp::VectorialField
+  ignoreSun: 1
+  displayField: 1
+  field3D: 0
+  density: 7
+  size: 4
 --- !u!1 &1625892639
 GameObject:
   m_ObjectHideFlags: 0
@@ -5663,60 +5837,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1625892639}
   m_CullTransparentMesh: 1
---- !u!1 &1650175568
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1650175570}
-  - component: {fileID: 1650175569}
-  m_Layer: 0
-  m_Name: Gravitational Field
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1650175569
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1650175568}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 09b053cebd721f141ac3ae43dbbbdfa1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GravitationalField
-  objects:
-  - {fileID: 1255983203}
-  - {fileID: 702897166}
-  - {fileID: 1521082159}
-  - {fileID: 1576867745}
-  - {fileID: 1651491193}
-  - {fileID: 585637746}
-  - {fileID: 309091983}
-  - {fileID: 980312153}
-  - {fileID: 1123287720}
---- !u!4 &1650175570
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1650175568}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 56.645218, y: 56.623634, z: -51.285084}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1651491191
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5798,10 +5918,13 @@ PrefabInstance:
       addedObject: {fileID: 1651491193}
     - targetCorrespondingSourceObject: {fileID: 1288793558353234, guid: 1818e1a170ef94c3aacee2ba50057521, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1651491197}
+      addedObject: {fileID: 1651491205}
     - targetCorrespondingSourceObject: {fileID: 1288793558353234, guid: 1818e1a170ef94c3aacee2ba50057521, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1651491201}
+    - targetCorrespondingSourceObject: {fileID: 1288793558353234, guid: 1818e1a170ef94c3aacee2ba50057521, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1651491197}
   m_SourcePrefab: {fileID: 100100000, guid: 1818e1a170ef94c3aacee2ba50057521, type: 3}
 --- !u!1 &1651491192 stripped
 GameObject:
@@ -5820,14 +5943,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b63e3e7eb13e0c143a36c0598c8ceeb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Verlet
-  initialVelocity: {x: 0, y: 0, z: 21.975}
   mass: 0.107476555
-  gravitationalField: {fileID: 1650175569}
+  initialVelocity: {x: 0, y: 0, z: 21.975}
   positionMultiplier: 2
   trailTime: 3.2
-  ua: 1.4959786e+11
-  ma: 5.972e+24
-  va: 1000
 --- !u!96 &1651491197
 TrailRenderer:
   serializedVersion: 3
@@ -5961,6 +6080,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlanetLocalRotation
   speed: 100
   rotAxis: {x: 1, y: 1, z: 1}
+--- !u!114 &1651491205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1651491192}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cec860776b3f2bc44abebff2af38892b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VectorialField
+  ignoreSun: 1
+  displayField: 1
+  field3D: 0
+  density: 7
+  size: 4
 --- !u!1 &1677591624
 GameObject:
   m_ObjectHideFlags: 0
@@ -6828,13 +6964,16 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1526814149960808, guid: 7e4bfb3c6ba1d4bc4ba31d585abdae0f, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 585637750}
-    - targetCorrespondingSourceObject: {fileID: 1526814149960808, guid: 7e4bfb3c6ba1d4bc4ba31d585abdae0f, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 585637746}
     - targetCorrespondingSourceObject: {fileID: 1526814149960808, guid: 7e4bfb3c6ba1d4bc4ba31d585abdae0f, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 585637758}
+    - targetCorrespondingSourceObject: {fileID: 1526814149960808, guid: 7e4bfb3c6ba1d4bc4ba31d585abdae0f, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 585637754}
+    - targetCorrespondingSourceObject: {fileID: 1526814149960808, guid: 7e4bfb3c6ba1d4bc4ba31d585abdae0f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 585637750}
   m_SourcePrefab: {fileID: 100100000, guid: 7e4bfb3c6ba1d4bc4ba31d585abdae0f, type: 3}
 --- !u!1001 &1996825855
 PrefabInstance:
@@ -6919,6 +7058,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3548356298615962880, guid: 5f776740c447e45afb25edbca842de92, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1255983203}
+    - targetCorrespondingSourceObject: {fileID: 3548356298615962880, guid: 5f776740c447e45afb25edbca842de92, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1255983207}
   m_SourcePrefab: {fileID: 100100000, guid: 5f776740c447e45afb25edbca842de92, type: 3}
 --- !u!1 &2009206375
 GameObject:
@@ -7475,7 +7617,7 @@ MonoBehaviour:
   posY: {fileID: 1277770721}
   posZ: {fileID: 2061361829}
   asteroidPrefab: {fileID: 2275606731876713577, guid: 39ff547fd6afe6a4592be9f937ea1629, type: 3}
-  gravitationelManager: {fileID: 1650175569}
+  gravitationelManager: {fileID: 0}
   mass: 0
   speedKm: 0
 --- !u!1660057539 &9223372036854775807
@@ -7484,10 +7626,10 @@ SceneRoots:
   m_Roots:
   - {fileID: 330585546}
   - {fileID: 832575519}
-  - {fileID: 1650175570}
+  - {fileID: 1575223553}
+  - {fileID: 1104700048}
   - {fileID: 1344337829}
   - {fileID: 2132384539}
-  - {fileID: 1575223553}
   - {fileID: 1996825855}
   - {fileID: 702897164}
   - {fileID: 1521082157}

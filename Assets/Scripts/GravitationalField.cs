@@ -4,14 +4,26 @@ using UnityEngine;
 
 public class GravitationalField : MonoBehaviour
 {
-    [SerializeField] private List<Verlet> objects = new();
-    const double G = 6.67430e-11;
+    private SolarSystemManager solarSystemManager;
+
+    private float ua;
+    private double G;
+    private float ma;
+
+    private void Start()
+    {
+        solarSystemManager = SolarSystemManager.instance;
+
+        ua = solarSystemManager.astronomicUnit;
+        ma = solarSystemManager.astronomicMass;
+        G = solarSystemManager.GetGravitationnalConst();
+    }
 
     public Vector3 ComputeGravitationalAcceleration(Vector3 bodyPosition, GameObject toIgnore)
     {
         Vector3 totalAcceleration = Vector3.zero;
 
-        foreach (Verlet obj in objects)
+        foreach (Verlet obj in solarSystemManager.astralObjects)
         {
             if (obj == null)
                 continue;
@@ -19,9 +31,9 @@ public class GravitationalField : MonoBehaviour
             if (obj.gameObject == toIgnore)
                 continue;
 
-            Vector3 distance = (obj.transform.position * obj.ua) - (bodyPosition * obj.ua);
+            Vector3 distance = (obj.transform.position * ua) - (bodyPosition *ua);
 
-            Vector3 acceleration = (float)G * obj.mass * obj.ma * (distance / Mathf.Pow(distance.magnitude, 3));
+            Vector3 acceleration = (float)G * obj.GetMass() * ma * (distance / Mathf.Pow(distance.magnitude, 3));
 
             totalAcceleration += acceleration;
         }
@@ -38,7 +50,7 @@ public class GravitationalField : MonoBehaviour
         double accelerationY = 0; 
         double accelerationZ = 0;
 
-        foreach (Verlet obj in objects)
+        foreach (Verlet obj in solarSystemManager.astralObjects)
         {
             if (obj == null)
                 continue;
@@ -46,9 +58,9 @@ public class GravitationalField : MonoBehaviour
             if (obj.gameObject == toIgnore)
                 continue;
             
-            distanceX = (obj.transform.position.x * obj.ua) - (bodyPosition.x * obj.ua);
-            distanceY = (obj.transform.position.y * obj.ua) - (bodyPosition.y * obj.ua);
-            distanceZ = (obj.transform.position.z * obj.ua) - (bodyPosition.z * obj.ua);
+            distanceX = (obj.transform.position.x * ua) - (bodyPosition.x * ua);
+            distanceY = (obj.transform.position.y * ua) - (bodyPosition.y * ua);
+            distanceZ = (obj.transform.position.z * ua) - (bodyPosition.z * ua);
 
             Vector3 distance = new((float)distanceX, (float)distanceY, (float)distanceZ);
 
@@ -56,9 +68,9 @@ public class GravitationalField : MonoBehaviour
             double distanceTestY = distanceY / Mathf.Pow(distance.magnitude, 3);
             double distanceTestZ = distanceZ / Mathf.Pow(distance.magnitude, 3);
 
-            accelerationX += G * obj.mass * obj.ma * distanceTestX;
-            accelerationY += G * obj.mass * obj.ma * distanceTestY;
-            accelerationZ += G * obj.mass * obj.ma * distanceTestZ;
+            accelerationX += G * obj.GetMass() * ma * distanceTestX;
+            accelerationY += G * obj.GetMass() * ma * distanceTestY;
+            accelerationZ += G * obj.GetMass() * ma * distanceTestZ;
         }
 
         Vector3 totalAcceleration = new((float)(accelerationX * 10e2), (float)(accelerationY * 10e2), (float)(accelerationZ * 10e2));
@@ -67,9 +79,9 @@ public class GravitationalField : MonoBehaviour
 
     public void RegisterObject(Verlet obj)
     {
-        if (!objects.Contains(obj))
+        if (!solarSystemManager.astralObjects.Contains(obj))
         {
-            objects.Add(obj);
+            solarSystemManager.astralObjects.Add(obj);
         }
     }
 }

@@ -158,17 +158,18 @@ void InstanciateAstre()
         asteroidInstance.transform.localScale = baseScale * finalScale;
 
         Debug.Log("massMa=" + massMa + " scale=" + asteroidInstance.transform.localScale);
-        info.mass = massMa;
+        info.SetMass(massMa);
+
         if (isDirTog)
         {
-            info.initialVelocity = cam.transform.forward * speedKm;
+            info.SetInitialVelocity(cam.transform.forward * speedKm);
         }
         else 
         {
-            info.initialVelocity = new Vector3(xDir * speedKm, yDir * speedKm, zDir * speedKm);
+            info.SetInitialVelocity(new Vector3(xDir * speedKm, yDir * speedKm, zDir * speedKm));
         }
-        info.gravitationalField = gravitationelManager;
-        info.gravitationalField.RegisterObject(info);  
+
+        SolarSystemManager.instance.gravitationalField.RegisterObject(info);  
     }
     Vector3 NewAsteroidPos()
     {
