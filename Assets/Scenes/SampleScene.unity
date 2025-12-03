@@ -7600,6 +7600,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ca70262ff34291439c3af88b7df7cc4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Asteroid
+  mainCamera: {fileID: 330585543}
   PosUI: {fileID: 307403817}
   DirUI: {fileID: 1797430887}
   sliderMass: {fileID: 2062651566}

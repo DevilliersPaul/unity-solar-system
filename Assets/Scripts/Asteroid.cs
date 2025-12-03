@@ -6,7 +6,7 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 public class Asteroid : MonoBehaviour
 {
-
+    public GameObject mainCamera;
     public GameObject PosUI;
     public GameObject DirUI;
     public Slider sliderMass;
@@ -141,11 +141,16 @@ void OnToggleZ(bool state)
 }
 void InstanciateAstre()
     {
-        Debug.Log("asteroid Created!");
-        asteroidInstance = Instantiate(asteroidPrefab);
-        Verlet info = asteroidInstance.AddComponent<Verlet>();
+        asteroidInstance = Instantiate(
+            asteroidPrefab,
+            mainCamera.transform.position + (mainCamera.transform.forward * 0.02f),
+            Quaternion.identity
+            );
 
-        asteroidInstance.transform.localPosition = NewAsteroidPos();
+
+        Verlet info = asteroidInstance.GetComponent<Verlet>();
+
+        //asteroidInstance.transform.localPosition = NewAsteroidPos();
         Vector3 baseScale = asteroidInstance.transform.localScale;
 
         float mRel = Mathf.Clamp(massMa, MinMa, MaxMa);
