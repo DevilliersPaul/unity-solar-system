@@ -5,20 +5,20 @@ public class VectorialField : MonoBehaviour
 {
     private ObjectPool pool;
 
-    public bool displayField = false;
+    public bool displayField = true;
     public bool field3D = false;
 
-    [Range(2f, 10f)]
-    public int density;
-    public int size;
+    [Range(2, 10)]
+    public int density = 7;
+    [Min(0f)]
+    public float size = 4f;
 
     private List<GameObject> vectors = new();
     private Verlet verlet;
     private GameObject sun;
 
-
     private int lastDensity;
-    private int lastSize;
+    private float lastSize;
     private bool lastField3D;
 
     void Start()
@@ -27,62 +27,58 @@ public class VectorialField : MonoBehaviour
         pool = GetComponent<ObjectPool>();
         sun = GameObject.Find("Sun");
 
+        density = 7;
+        size = 4;
+        displayField = true;
+
         GenerateField();
-        SaveLastSettings();
+        SaveSettings();
     }
 
     void Update()
     {
-        if (SettingsHaveChanged())
+        if (DensityChanged())
         {
             GenerateField();
-            SaveLastSettings();
         }
+        else if (SizeChanged())
+        {
+            UpdateArrowPositions();
+        }
+
+        SaveSettings();
 
         if (!displayField)
         {
             HideField();
             return;
         }
-
-        ShowField();
-
-        for (int i = 0; i < vectors.Count; i++)
+        else
         {
-            if (vectors[i].activeSelf)
-            {
-                Vector3 direction =
-               verlet.gravitationalField.ComputeGravitationalAcceleration(vectors[i].transform.position, sun);
-
-                if (direction != Vector3.zero)
-                {
-                    vectors[i].transform.rotation = Quaternion.LookRotation(direction);
-                    vectors[i].transform.Rotate(0f, -90f, 0f);
-                }
-            }
-           
+            ShowField();
         }
+
+        UpdateDirections();
     }
 
     private void GenerateField()
     {
         ClearField();
 
-        float step = size / (density - 1);
+        float step = (density > 1) ? size / (density - 1) : 0f;
+        int created = 0;
 
         if (!field3D)
         {
             for (int i = 0; i < density; i++)
             {
-                for (int j = 0; j < density; j++)
+                for (int k = 0; k < density; k++)
                 {
-                    Vector3 pos = new Vector3(
-                        -size / 2 + i * step,
-                        0,
-                        -size / 2 + j * step
-                    );
-
-                    CreateArrow(pos);
+                    Vector3 local = new(-size / 2f + i * step, 
+                                        0f, 
+                                        -size / 2f + k * step);
+                    CreateArrow(local);
+                    created++;
                 }
             }
         }
@@ -94,70 +90,165 @@ public class VectorialField : MonoBehaviour
                 {
                     for (int k = 0; k < density; k++)
                     {
-                        Vector3 pos = new Vector3(
-                            -size / 2 + i * step,
-                            -size / 2 + j * step,
-                            -size / 2 + k * step
-                        );
-
-                        CreateArrow(pos);
+                        Vector3 local = new(-size / 2f + i * step, 
+                                            -size / 2f + j * step, 
+                                            -size / 2f + k * step);
+                        CreateArrow(local);
+                        created++;
                     }
                 }
             }
         }
     }
 
+    private void UpdateArrowPositions()
+    {
+        float step = (density > 1) ? size / (density - 1) : 0f;
+        int index = 0;
+
+        if (!field3D)
+        {
+            for (int i = 0; i < density; i++)
+            {
+                for (int k = 0; k < density; k++)
+                {
+                    if (index >= vectors.Count) 
+                        return;
+
+                    vectors[index].transform.localPosition = new (-size / 2f + i * step, 
+                                                                  0f, 
+                                                                  -size / 2f + k * step);
+                    index++;
+                }
+            }
+        }
+        else
+        {
+            for (int i = 0; i < density; i++)
+            {
+                for (int j = 0; j < density; j++)
+                {
+                    for (int k = 0; k < density; k++)
+                    {
+                        if (index >= vectors.Count) 
+                            return;
+
+                        vectors[index].transform.localPosition = new (-size / 2f + i * step, 
+                                                                      -size / 2f + j * step, 
+                                                                      -size / 2f + k * step);
+                        index++;
+                    }
+                }
+            }
+                
+        }
+    }
+
     private void CreateArrow(Vector3 localPos)
     {
         GameObject arrow = pool.GetPooledObject();
+
+        if (arrow == null)
+            return;
+
+        arrow.transform.SetParent(transform, false);
+        arrow.transform.localPosition = localPos;
         arrow.SetActive(true);
 
-        arrow.transform.localPosition = localPos;
         vectors.Add(arrow);
-
-        arrow.transform.SetParent(transform);
     }
 
-    private void ClearField()
+    private void UpdateDirections()
     {
-        foreach (GameObject obj in vectors)
-        {
-            obj.SetActive(false);
-            pool.ReEnqueue(obj);
-        }
+        if (verlet == null || verlet.gravitationalField == null) 
+            return;
 
-        vectors.Clear();
+        foreach (GameObject arrow in vectors)
+        {
+            if (arrow == null) 
+                continue;
+
+            float distanceToCenter = Vector3.Distance(arrow.transform.position, transform.position);
+
+            if (distanceToCenter - (arrow.GetComponent<CapsuleCollider>().height / 2 * arrow.transform.lossyScale.x) < transform.localScale.x)
+            {
+                arrow.SetActive(false);
+                continue;
+            }
+            else if (displayField)
+            {
+                if (!arrow.activeSelf)
+                    arrow.SetActive(true);
+            }
+
+            if (!arrow.activeSelf) 
+                continue;
+
+            Vector3 direction = verlet.gravitationalField.ComputeGravitationalFieldAcceleration(arrow.transform.position, sun);
+
+            if (direction != Vector3.zero)
+            {
+                arrow.transform.rotation = Quaternion.LookRotation(direction);
+                arrow.transform.Rotate(0f, -90f, 0f);
+            }
+        }
     }
 
     private void HideField()
     {
-        foreach (GameObject obj in vectors)
+        foreach (GameObject arrow in vectors)
         {
-            obj.SetActive(false);
+            if (arrow == null) 
+                continue;
+
+            arrow.SetActive(false);
+            arrow.transform.SetParent(null, false);
         }
     }
 
     private void ShowField()
     {
-        foreach (GameObject obj in vectors)
+        foreach (GameObject arrow in vectors)
         {
-            if (!obj.activeSelf)
-                obj.SetActive(true);
+            if (arrow == null) 
+                continue;
+
+            arrow.transform.SetParent(transform, false);
+            arrow.SetActive(true);
         }
     }
 
-
-    private bool SettingsHaveChanged()
+    private bool DensityChanged()
     {
-        return density != lastDensity ||
-               size != lastSize ||
-               field3D != lastField3D;
+        return density != lastDensity || field3D != lastField3D;
     }
 
-    private void SaveLastSettings()
+    private bool SizeChanged()
+    {
+        return Mathf.Abs(size - lastSize) > 0.001f;
+    }
+
+    private void SaveSettings()
     {
         lastDensity = density;
         lastSize = size;
         lastField3D = field3D;
+    }
+
+    private void ClearField()
+    {
+        for (int i = vectors.Count - 1; i >= 0; i--)
+        {
+            if (vectors[i] == null) 
+            { 
+                vectors.RemoveAt(i); 
+                continue; 
+            }
+
+            vectors[i].transform.SetParent(null, false);
+            pool.ReEnqueue(vectors[i]);
+            vectors.RemoveAt(i);
+        }
+        vectors.Clear();
     }
 }

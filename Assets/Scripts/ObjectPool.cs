@@ -22,14 +22,15 @@ public class ObjectPool : MonoBehaviour
             
             return obj;
         }
-        
+
         GameObject newObj = Instantiate(prefab);
-        pooledObjects.Enqueue(newObj);
+        newObj.SetActive(false);
         return newObj;
     }
 
     public void ReEnqueue(GameObject obj)
     {
+        obj.SetActive(false);
         pooledObjects.Enqueue(obj);
     }
 

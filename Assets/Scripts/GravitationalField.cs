@@ -7,27 +7,28 @@ public class GravitationalField : MonoBehaviour
     [SerializeField] private List<Verlet> objects = new();
     const double G = 6.67430e-11;
 
-    public Vector3 ComputeTotalGravitationalAcceleration(Vector3 bodyPosition, GameObject toIgnore)
+    public Vector3 ComputeGravitationalAcceleration(Vector3 bodyPosition, GameObject toIgnore)
     {
         Vector3 totalAcceleration = Vector3.zero;
 
         foreach (Verlet obj in objects)
         {
-            if(obj != null)
-            {
-                if (obj.gameObject != toIgnore)
-                {
-                    Vector3 distance = (obj.transform.position * obj.ua) - (bodyPosition * obj.ua);
+            if (obj == null)
+                continue;
 
-                    Vector3 acceleration = (float)G * obj.mass * obj.ma * (distance / Mathf.Pow(distance.magnitude, 3));
+            if (obj.gameObject == toIgnore)
+                continue;
 
-                    totalAcceleration += acceleration;
-                }
-            }
+            Vector3 distance = (obj.transform.position * obj.ua) - (bodyPosition * obj.ua);
+
+            Vector3 acceleration = (float)G * obj.mass * obj.ma * (distance / Mathf.Pow(distance.magnitude, 3));
+
+            totalAcceleration += acceleration;
         }
+
         return totalAcceleration;
     }
-    public Vector3 ComputeGravitationalAcceleration(Vector3 bodyPosition, GameObject toIgnore)
+    public Vector3 ComputeGravitationalFieldAcceleration(Vector3 bodyPosition, GameObject toIgnore)
     {
         double distanceX;
         double distanceY;
@@ -39,30 +40,28 @@ public class GravitationalField : MonoBehaviour
 
         foreach (Verlet obj in objects)
         {
-            if(obj != null)
-            {
-                if (obj.gameObject != toIgnore)
-                {
-                    //Debug.Log(obj.name);
+            if (obj == null)
+                continue;
 
-                    distanceX = (obj.transform.position.x * obj.ua) - (bodyPosition.x * obj.ua);
-                    distanceY = (obj.transform.position.y * obj.ua) - (bodyPosition.y * obj.ua);
-                    distanceZ = (obj.transform.position.z * obj.ua) - (bodyPosition.z * obj.ua);
+            if (obj.gameObject == toIgnore)
+                continue;
+            
+            distanceX = (obj.transform.position.x * obj.ua) - (bodyPosition.x * obj.ua);
+            distanceY = (obj.transform.position.y * obj.ua) - (bodyPosition.y * obj.ua);
+            distanceZ = (obj.transform.position.z * obj.ua) - (bodyPosition.z * obj.ua);
 
-                    Vector3 distance = new Vector3((float)distanceX, (float)distanceY, (float)distanceZ);
+            Vector3 distance = new((float)distanceX, (float)distanceY, (float)distanceZ);
 
-                    double distanceTestX = distanceX / Mathf.Pow(distance.magnitude, 3);
-                    double distanceTestY = distanceY / Mathf.Pow(distance.magnitude, 3);
-                    double distanceTestZ = distanceZ / Mathf.Pow(distance.magnitude, 3);
+            double distanceTestX = distanceX / Mathf.Pow(distance.magnitude, 3);
+            double distanceTestY = distanceY / Mathf.Pow(distance.magnitude, 3);
+            double distanceTestZ = distanceZ / Mathf.Pow(distance.magnitude, 3);
 
-                    accelerationX += G * obj.mass * obj.ma * distanceTestX;
-                    accelerationY += G * obj.mass * obj.ma * distanceTestY;
-                    accelerationZ += G * obj.mass * obj.ma * distanceTestZ;
-                }
-            }
+            accelerationX += G * obj.mass * obj.ma * distanceTestX;
+            accelerationY += G * obj.mass * obj.ma * distanceTestY;
+            accelerationZ += G * obj.mass * obj.ma * distanceTestZ;
         }
 
-        Vector3 totalAcceleration = new Vector3((float)(accelerationX * 10e2), (float)(accelerationY * 10e2), (float)(accelerationZ * 10e2));
+        Vector3 totalAcceleration = new((float)(accelerationX * 10e2), (float)(accelerationY * 10e2), (float)(accelerationZ * 10e2));
         return totalAcceleration;
     }
 
