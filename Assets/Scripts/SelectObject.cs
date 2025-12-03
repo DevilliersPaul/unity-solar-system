@@ -130,6 +130,14 @@ public class SelectObject : MonoBehaviour
             {
                 transform.Translate(Vector3.right * freeLookCameraSpeed * Time.deltaTime);
             }
+            if (Input.GetKey(KeyCode.Q))
+            {
+                transform.Translate(Vector3.up * freeLookCameraSpeed * Time.deltaTime);
+            }
+            if (Input.GetKey(KeyCode.E))
+            {
+                transform.Translate(Vector3.down * freeLookCameraSpeed * Time.deltaTime);
+            }
         }
     }
 
@@ -181,19 +189,19 @@ public class SelectObject : MonoBehaviour
 
     private void RotateAroundObject()
     {
-        if (Input.GetKey(KeyCode.LeftArrow))
+        if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A))
         {
             angleX += rotationSpeed * Time.deltaTime;
         }
-        if (Input.GetKey(KeyCode.RightArrow))
+        if (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D))
         {
             angleX -= rotationSpeed * Time.deltaTime;
         }
-        if (Input.GetKey(KeyCode.UpArrow))
+        if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W))
         {
             angleY += rotationSpeed * Time.deltaTime;
         }
-        if (Input.GetKey(KeyCode.DownArrow))
+        if (Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S))
         {
             angleY -= rotationSpeed * Time.deltaTime;
         }
