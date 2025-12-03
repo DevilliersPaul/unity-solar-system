@@ -134,11 +134,11 @@ public class SelectObject : MonoBehaviour
             {
                 transform.Translate(Vector3.right * freeLookCameraSpeed * Time.deltaTime);
             }
-            if (Input.GetKey(KeyCode.Q))
+            if (Input.GetKey(KeyCode.E))
             {
                 transform.Translate(Vector3.up * freeLookCameraSpeed * Time.deltaTime);
             }
-            if (Input.GetKey(KeyCode.E))
+            if (Input.GetKey(KeyCode.Q))
             {
                 transform.Translate(Vector3.down * freeLookCameraSpeed * Time.deltaTime);
             }
