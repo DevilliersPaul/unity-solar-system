@@ -3,20 +3,19 @@ using UnityEngine;
 
 public class VectorialField : MonoBehaviour
 {
-    private ObjectPool pool;
-
-    public bool displayField = true;
-    public bool field3D = false;
+    [SerializeField] private bool ignoreSun = true;
+    [SerializeField] private bool displayField = true;
+    [SerializeField] private bool field3D = false;
 
     [Range(2, 10)]
-    public int density = 7;
-    [Min(0f)]
-    public float size = 4f;
+    [SerializeField] private int density = 7;
+    [SerializeField] private float size = 4f;
 
     private List<GameObject> vectors = new();
     private Verlet verlet;
     private GameObject sun;
 
+    private ObjectPool pool;
     private int lastDensity;
     private float lastSize;
     private bool lastField3D;
@@ -24,7 +23,7 @@ public class VectorialField : MonoBehaviour
     void Start()
     {
         verlet = GetComponent<Verlet>();
-        pool = GetComponent<ObjectPool>();
+        pool = SolarSystemManager.instance.vectorPool;
         sun = GameObject.Find("Sun");
 
         density = 7;
@@ -140,7 +139,6 @@ public class VectorialField : MonoBehaviour
                     }
                 }
             }
-                
         }
     }
 
@@ -160,7 +158,7 @@ public class VectorialField : MonoBehaviour
 
     private void UpdateDirections()
     {
-        if (verlet == null || verlet.gravitationalField == null) 
+        if (verlet == null ) 
             return;
 
         foreach (GameObject arrow in vectors)
@@ -181,10 +179,15 @@ public class VectorialField : MonoBehaviour
                     arrow.SetActive(true);
             }
 
-            if (!arrow.activeSelf) 
+            if (!arrow.activeSelf)
                 continue;
 
-            Vector3 direction = verlet.gravitationalField.ComputeGravitationalFieldAcceleration(arrow.transform.position, sun);
+            Vector3 direction = Vector3.zero;
+
+            if (ignoreSun)
+                direction = SolarSystemManager.instance.gravitationalField.ComputeGravitationalFieldAcceleration(arrow.transform.position, sun);
+            else
+                direction = SolarSystemManager.instance.gravitationalField.ComputeGravitationalFieldAcceleration(arrow.transform.position, null);
 
             if (direction != Vector3.zero)
             {
