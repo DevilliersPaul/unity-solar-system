@@ -57,14 +57,18 @@ public class SelectObject : MonoBehaviour
                 RaycastHit hit;
                 if (Physics.Raycast(Camera.main.ScreenPointToRay(Input.mousePosition), out hit))
                 {
-                    if (hit.transform.GetComponent<SphereCollider>())
+                    if(hit.transform.gameObject != aimObject)
                     {
                         ResetValues();
-                        aimObject = hit.collider.gameObject;
-                        SetStartRotation();
-                        startPosition = transform.position;
-                        isMovingToObject = true;
-                        freeLook = false;
+
+                        if (hit.transform.GetComponent<SphereCollider>() && hit.transform.position != sunTransform.position)
+                        {
+                            aimObject = hit.collider.gameObject;
+                            SetStartRotation();
+                            startPosition = transform.position;
+                            isMovingToObject = true;
+                            freeLook = false;
+                        }
                     }
                 }
                 else
@@ -217,5 +221,6 @@ public class SelectObject : MonoBehaviour
         angleY = 0f;
         zoom = initialZoom;
         freeLook = true;
+        aimObject = null;
     }
 }
