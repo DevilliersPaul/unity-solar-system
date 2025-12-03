@@ -34,9 +34,9 @@ public class Asteroid : MonoBehaviour
     private bool isDirTog;
 
     private const float MinSp = 0;
-    private const float MaxSp = 100;
+    private const float MaxSp = 200;
     private const float MinMa = 1e-20f;
-    private const float MaxMa = 1f;
+    private const float MaxMa = 3f;
     private const double EarthMassKg = 5.972e24;
     float xDir;
     float yDir;
@@ -143,7 +143,7 @@ void InstanciateAstre()
     {
         asteroidInstance = Instantiate(
             asteroidPrefab,
-            mainCamera.transform.position + (mainCamera.transform.forward * 0.02f),
+            mainCamera.transform.position + (mainCamera.transform.forward * 0.2f),
             Quaternion.identity
             );
 
@@ -162,7 +162,6 @@ void InstanciateAstre()
 
         asteroidInstance.transform.localScale = baseScale * finalScale;
 
-        Debug.Log("massMa=" + massMa + " scale=" + asteroidInstance.transform.localScale);
         info.SetMass(massMa);
 
         if (isDirTog)
