@@ -18,16 +18,13 @@ public class Verlet : MonoBehaviour
     private Vector3 realPosition;
     private SolarSystemManager solarSystemManager;
 
-    private void Awake()
+    private void Start()
     {
         solarSystemManager = SolarSystemManager.instance;
 
         realPosition = transform.position * solarSystemManager.astronomicUnit;
         transform.position = realPosition / solarSystemManager.astronomicUnit * positionMultiplier;
-    }
 
-    private void Start()
-    {
         trailRenderer = GetComponent<TrailRenderer>();
         if (trailRenderer)
         {

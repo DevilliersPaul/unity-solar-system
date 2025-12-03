@@ -4149,7 +4149,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cec860776b3f2bc44abebff2af38892b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VectorialField
-  ignoreSun: 1
+  ignoreSun: 0
   displayField: 1
   field3D: 0
   density: 7
