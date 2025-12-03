@@ -21,12 +21,14 @@ public class SettingsMenu : MonoBehaviour
         {
             pause.SetActive(false);
             play.SetActive(true);
-            solarSystemManager.timeStep = 1;
+            Time.timeScale = 0f;
+            solarSystemManager.timeStep = 0;
         }
         else
         {
             pause.SetActive(true);
             play.SetActive(false);
+            Time.timeScale = 1f;
             solarSystemManager.timeStep = 3600;
         }
     }
