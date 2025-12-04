@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Verlet : MonoBehaviour
 {
@@ -80,5 +78,10 @@ public class Verlet : MonoBehaviour
     public void SetInitialVelocity(Vector3 newVelocity)
     {
         initialVelocity = newVelocity;
+    }
+
+    public float GetSpeed()
+    {
+        return initialVelocity.magnitude;
     }
 }

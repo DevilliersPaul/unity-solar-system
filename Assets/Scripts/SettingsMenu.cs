@@ -10,11 +10,16 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private GameObject settingsPanel;
     [SerializeField] private GameObject pause;
     [SerializeField] private GameObject play;
+    [SerializeField] private GameObject planetInfos;
     [SerializeField] private Slider sliderTime;
     [SerializeField] private TextMeshProUGUI sliderTextTime;
+    [SerializeField] private TextMeshProUGUI planetPositionText;
+    [SerializeField] private TextMeshProUGUI planetSpeedText;
+    [SerializeField] private TextMeshProUGUI planetMassText;
     private bool isOpen = true;
     private bool isPaused = true;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    private Verlet currentVerlet;
 
     private void Start()
     {
@@ -26,6 +31,7 @@ public class SettingsMenu : MonoBehaviour
 
         sliderTime.onValueChanged.AddListener(OnSliderChangedTime);
         UpdateSliderTime();
+        SetPlanetInfosVisible(false);
     }
     void OnSliderChangedTime(float value)
     {
@@ -73,5 +79,30 @@ public class SettingsMenu : MonoBehaviour
         Scene currentScene = SceneManager.GetActiveScene();
         SceneManager.LoadScene(currentScene.name);
     }
-}
 
+    public void SetPlanetInfosVariables(Verlet verlet)
+    {
+        currentVerlet = verlet;
+    }
+
+    private void UpdatePlanetInfos()
+    {
+        Vector3 planetPos = currentVerlet.gameObject.transform.position;
+        planetPositionText.text = "X:" + planetPos.x.ToString("0.00") + " Y:" + planetPos.y.ToString("0.00") + " Z:" + planetPos.z.ToString("0.00");
+        planetSpeedText.text = "Speed: " + currentVerlet.GetSpeed().ToString("0.00");
+        planetMassText.text = "Mass: " + currentVerlet.GetMass().ToString("0.00");
+    }
+
+    public void SetPlanetInfosVisible(bool visible)
+    {
+        planetInfos.SetActive(visible);
+    }
+
+    private void Update()
+    {
+        if(currentVerlet)
+        {
+            UpdatePlanetInfos();
+        }
+    }
+}

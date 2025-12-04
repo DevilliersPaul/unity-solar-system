@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class SelectObject : MonoBehaviour
 {
+    [SerializeField] private SettingsMenu menu;
     [SerializeField] private Transform sunTransform = null;
     [SerializeField] private float freeLookCameraSensitivity = 50f;
     [SerializeField] private float freeLookCameraSpeed = 1f;
@@ -32,7 +33,6 @@ public class SelectObject : MonoBehaviour
     private float angleY = 0f;
     private float angleRotX = 0f;
     private float angleRotY = 0f;
-
 
     private void Start()
     {
@@ -188,6 +188,8 @@ public class SelectObject : MonoBehaviour
             movingProgress = 0f;
             isMovingToObject = false;
             isObjectVisualized = true;
+            menu.SetPlanetInfosVisible(true);
+            menu.SetPlanetInfosVariables(aimObject.GetComponent<Verlet>());
         }
     }
 
@@ -222,5 +224,6 @@ public class SelectObject : MonoBehaviour
         zoom = initialZoom;
         freeLook = true;
         aimObject = null;
+        menu.SetPlanetInfosVisible(false);
     }
 }
