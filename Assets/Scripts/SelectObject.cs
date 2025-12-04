@@ -52,7 +52,7 @@ public class SelectObject : MonoBehaviour
 
         if (!isRotating && !isMoving)
         {
-            if (Input.GetMouseButtonUp(0))
+            if (Input.GetMouseButtonDown(0))
             {
                 RaycastHit hit;
                 if (Physics.Raycast(Camera.main.ScreenPointToRay(Input.mousePosition), out hit))
