@@ -102,13 +102,13 @@ public class SelectObject : MonoBehaviour
 
         if(freeLook)
         {
-            if (Input.GetMouseButtonDown(0))
+            if (Input.GetMouseButtonDown(1))
             {
                 mousePosition = Camera.main.ScreenToViewportPoint(Input.mousePosition);
                 angleRotX = transform.rotation.eulerAngles.x;
                 angleRotY = transform.rotation.eulerAngles.y;
             }
-            if (Input.GetMouseButton(0))
+            if (Input.GetMouseButton(1))
             {
                 Vector3 newMousePosition = Camera.main.ScreenToViewportPoint(Input.mousePosition);
                 Vector3 mousePositionDiff = newMousePosition - mousePosition;
