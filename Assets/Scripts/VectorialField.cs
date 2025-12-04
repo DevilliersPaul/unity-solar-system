@@ -6,10 +6,14 @@ public class VectorialField : MonoBehaviour
     [SerializeField] private bool ignoreSun = true;
     [SerializeField] private bool displayField = true;
     [SerializeField] private bool field3D = false;
+    [SerializeField] private bool circularField = false;
 
-    [Range(2, 10)]
+    [Range(2, 20)]
     [SerializeField] private int density = 7;
-    [SerializeField] private float size = 4f;
+    [Min(0f)]
+    [SerializeField] private float vectorOffset = 4f;
+    [Min(0f)]
+    [SerializeField] private int nbCircles = 1;
 
     private List<GameObject> vectors = new();
     private Verlet verlet;
@@ -17,8 +21,10 @@ public class VectorialField : MonoBehaviour
 
     private ObjectPool pool;
     private int lastDensity;
-    private float lastSize;
+    private int lastNbCircles;
+    private float lastOffset;
     private bool lastField3D;
+    private bool lastCircularField;
 
     void Start()
     {
@@ -27,7 +33,7 @@ public class VectorialField : MonoBehaviour
         sun = GameObject.Find("Sun");
 
         density = 7;
-        size = 4;
+        vectorOffset = 4;
         displayField = true;
 
         GenerateField();
@@ -36,13 +42,18 @@ public class VectorialField : MonoBehaviour
 
     void Update()
     {
-        if (DensityChanged())
+        if (DataChanged())
         {
             GenerateField();
         }
-        else if (SizeChanged())
+        else if (OffsetChanged())
         {
             UpdateArrowPositions();
+        }
+        else if(circularField && NbCirclesChanged())
+        {
+            ClearField();
+            GenerateCircularField();
         }
 
         SaveSettings();
@@ -60,22 +71,20 @@ public class VectorialField : MonoBehaviour
         UpdateDirections();
     }
 
-    private void GenerateField()
+    private void GenerateCubicField()
     {
-        ClearField();
-
-        float step = (density > 1) ? size / (density - 1) : 0f;
+        float step = (density > 1) ? vectorOffset / (density - 1) : 0f;
         int created = 0;
 
         if (!field3D)
         {
-            for (int i = 0; i < density; i++)
+            for (int x = 0; x < density; x++)
             {
-                for (int k = 0; k < density; k++)
+                for (int z = 0; z < density; z++)
                 {
-                    Vector3 local = new(-size / 2f + i * step, 
-                                        0f, 
-                                        -size / 2f + k * step);
+                    Vector3 local = new(-vectorOffset / 2f + x * step,
+                                        0f,
+                                        -vectorOffset / 2f + z * step);
                     CreateArrow(local);
                     created++;
                 }
@@ -83,15 +92,15 @@ public class VectorialField : MonoBehaviour
         }
         else
         {
-            for (int i = 0; i < density; i++)
+            for (int x = 0; x < density; x++)
             {
-                for (int j = 0; j < density; j++)
+                for (int y = 0; y < density; y++)
                 {
-                    for (int k = 0; k < density; k++)
+                    for (int z = 0; z < density; z++)
                     {
-                        Vector3 local = new(-size / 2f + i * step, 
-                                            -size / 2f + j * step, 
-                                            -size / 2f + k * step);
+                        Vector3 local = new(-vectorOffset / 2f + x * step,
+                                            -vectorOffset / 2f + y * step,
+                                            -vectorOffset / 2f + z * step);
                         CreateArrow(local);
                         created++;
                     }
@@ -100,9 +109,122 @@ public class VectorialField : MonoBehaviour
         }
     }
 
-    private void UpdateArrowPositions()
+    private void GenerateCircularField()
     {
-        float step = (density > 1) ? size / (density - 1) : 0f;
+        float radius = transform.lossyScale.x + vectorOffset;
+
+        if (!field3D)
+        {
+            for (int r = 0; r < nbCircles; r++)
+            {
+                float R = radius * (r / (float)(Mathf.Max(1, nbCircles - 1)));
+
+                for (int t = 0; t < density; t++)
+                {
+                    float theta = (t / (float)(density - 1)) * Mathf.PI * 2f;
+
+                    float x = R * Mathf.Cos(theta);
+                    float z = R * Mathf.Sin(theta);
+
+                    Vector3 local = new(x, 0f, z);
+                    CreateArrow(local);
+                }
+            }
+        }
+        else
+        {
+            for (int r = 0; r < nbCircles; r++)
+            {
+                float R = radius * (r / (float)(Mathf.Max(1, nbCircles - 1)));
+
+                for (int t = 0; t < density; t++)
+                {
+                    float theta = Mathf.PI * (t / (float)(density - 1));
+
+                    for (int p = 0; p < density; p++)
+                    {
+                        float phi = 2f * Mathf.PI * (p / (float)(density - 1));
+
+                        float x = R * Mathf.Sin(theta) * Mathf.Cos(phi);
+                        float y = R * Mathf.Cos(theta);
+                        float z = R * Mathf.Sin(theta) * Mathf.Sin(phi);
+
+                        Vector3 local = new(x, y, z);
+                        CreateArrow(local);
+                    }
+                }
+            }
+        }
+    }
+
+    private void GenerateField()
+    {
+        ClearField();
+
+        if(circularField)
+            GenerateCircularField();
+        else 
+            GenerateCubicField();
+    }
+
+    private void UpdateCircularArrowPositions()
+    {
+        float radius = transform.lossyScale.x + vectorOffset;
+        int index = 0;
+
+        if (!field3D)
+        {
+            for (int r = 0; r < nbCircles; r++)
+            {
+                float R = radius * (r / (float)(Mathf.Max(1, nbCircles - 1)));
+
+                for (int t = 0; t < density; t++)
+                {
+                    if (index >= vectors.Count) 
+                        return;
+
+                    float theta = (t / (float)(density - 1)) * Mathf.PI * 2f;
+
+                    float x = R * Mathf.Cos(theta);
+                    float z = R * Mathf.Sin(theta);
+
+                    vectors[index].transform.localPosition = new Vector3(x, 0f, z);
+                    index++;
+                }
+            }
+        }
+        else
+        {
+            for (int r = 0; r < nbCircles; r++)
+            {
+                float R = radius * (r / (float)(Mathf.Max(1, nbCircles - 1)));
+
+                for (int t = 0; t < density; t++)
+                {
+                    float theta = Mathf.PI * (t / (float)(density - 1));
+
+                    for (int p = 0; p < density; p++)
+                    {
+                        if (index >= vectors.Count) 
+                            return;
+
+                        float phi = 2f * Mathf.PI * (p / (float)(density - 1));
+
+                        float x = R * Mathf.Sin(theta) * Mathf.Cos(phi);
+                        float y = R * Mathf.Cos(theta);
+                        float z = R * Mathf.Sin(theta) * Mathf.Sin(phi);
+
+                        vectors[index].transform.localPosition = new Vector3(x, y, z);
+                        index++;
+                    }
+                }
+            }
+        }
+    }
+
+    private void UpdateCubicArrowPositions()
+    {
+        float step = (density > 1) ? vectorOffset / (density - 1) : 0f;
         int index = 0;
 
         if (!field3D)
@@ -111,12 +233,12 @@ public class VectorialField : MonoBehaviour
             {
                 for (int k = 0; k < density; k++)
                 {
-                    if (index >= vectors.Count) 
+                    if (index >= vectors.Count)
                         return;
 
-                    vectors[index].transform.localPosition = new (-size / 2f + i * step, 
-                                                                  0f, 
-                                                                  -size / 2f + k * step);
+                    vectors[index].transform.localPosition = new(-vectorOffset / 2f + i * step,
+                                                                  0f,
+                                                                  -vectorOffset / 2f + k * step);
                     index++;
                 }
             }
@@ -129,17 +251,25 @@ public class VectorialField : MonoBehaviour
                 {
                     for (int k = 0; k < density; k++)
                     {
-                        if (index >= vectors.Count) 
+                        if (index >= vectors.Count)
                             return;
 
-                        vectors[index].transform.localPosition = new (-size / 2f + i * step, 
-                                                                      -size / 2f + j * step, 
-                                                                      -size / 2f + k * step);
+                        vectors[index].transform.localPosition = new(-vectorOffset / 2f + i * step,
+                                                                      -vectorOffset / 2f + j * step,
+                                                                      -vectorOffset / 2f + k * step);
                         index++;
                     }
                 }
             }
         }
+    }
+
+    private void UpdateArrowPositions()
+    {
+        if(circularField)
+            UpdateCircularArrowPositions();
+        else 
+            UpdateCubicArrowPositions();
     }
 
     private void CreateArrow(Vector3 localPos)
@@ -221,21 +351,28 @@ public class VectorialField : MonoBehaviour
         }
     }
 
-    private bool DensityChanged()
+    private bool DataChanged()
     {
-        return density != lastDensity || field3D != lastField3D;
+        return density != lastDensity || field3D != lastField3D || circularField != lastCircularField;
     }
 
-    private bool SizeChanged()
+    private bool OffsetChanged()
     {
-        return Mathf.Abs(size - lastSize) > 0.001f;
+        return Mathf.Abs(vectorOffset - lastOffset) > 0.001f;
+    }
+
+    private bool NbCirclesChanged()
+    {
+        return nbCircles != lastNbCircles;
     }
 
     private void SaveSettings()
     {
         lastDensity = density;
-        lastSize = size;
+        lastOffset = vectorOffset;
         lastField3D = field3D;
+        lastCircularField = circularField;
+        lastNbCircles = nbCircles;
     }
 
     private void ClearField()
