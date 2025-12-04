@@ -86,7 +86,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - Vector1_35835FF7: 0
+    - Vector1_35835FF7: 2
     - Vector1_85489963: 0
     - Vector1_A01F3A73: 4
     - _AlphaClip: 0
