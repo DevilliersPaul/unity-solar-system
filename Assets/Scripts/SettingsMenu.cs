@@ -7,13 +7,19 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private GameObject pause;
     [SerializeField] private GameObject play;
     private bool isOpen = true;
-    private bool isPaused = false;
+    private bool isPaused = true;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    private void Start()
+    {
+        solarSystemManager.timeStep = 0;
+    }
     public void ToggleMenu()
     {
         isOpen = !isOpen;
         settingsPanel.SetActive(isOpen);
     }
+    
     public void TogglePause()
     {
         isPaused = !isPaused;
