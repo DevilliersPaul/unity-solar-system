@@ -9,6 +9,9 @@ public class SelectObject : MonoBehaviour
     [SerializeField] private float rotationSpeed = 30f;
     [SerializeField] private float rotateSpeed = 1f;
     [SerializeField] private float moveSpeed = 1f;
+    [SerializeField] private AudioClip click;
+
+    private AudioSource audioSource;
 
     private GameObject aimObject = null;
 
@@ -37,6 +40,7 @@ public class SelectObject : MonoBehaviour
     private void Start()
     {
         zoom = initialZoom;
+        audioSource = GetComponent<AudioSource>();
     }
 
     private void Update()
@@ -63,6 +67,9 @@ public class SelectObject : MonoBehaviour
 
                         if (hit.transform.GetComponent<SphereCollider>() && hit.transform.position != sunTransform.position)
                         {
+                            if (audioSource)
+                                audioSource.PlayOneShot(click);
+
                             aimObject = hit.collider.gameObject;
                             SetStartRotation();
                             startPosition = transform.position;
