@@ -60,7 +60,12 @@ public class Verlet : MonoBehaviour
         {
             if (trailRenderer.enabled)
             {
-                trailRenderer.time = trailTime;
+                if(Mathf.Abs(previousTrailTime - trailTime) > 0.001f || Mathf.Abs(trailRenderer.time - trailTime) > 0.001f)
+                {
+                    trailRenderer.time = trailTime;
+                }
+
+                previousTrailTime = trailTime;
             }
 
             trailRenderer.enabled = true;
