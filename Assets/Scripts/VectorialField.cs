@@ -351,6 +351,11 @@ public class VectorialField : MonoBehaviour
         }
     }
 
+    public void DisplayField(bool display)
+    {
+        displayField = display;
+    }
+
     private bool DataChanged()
     {
         return density != lastDensity || field3D != lastField3D || circularField != lastCircularField;

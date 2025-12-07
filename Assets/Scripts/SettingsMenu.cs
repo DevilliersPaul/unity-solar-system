@@ -1,12 +1,11 @@
 using TMPro;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class SettingsMenu : MonoBehaviour
 {
-    public  SolarSystemManager solarSystemManager;
+    [SerializeField] private SolarSystemManager solarSystemManager;
     [SerializeField] private GameObject settingsPanel;
     [SerializeField] private GameObject pause;
     [SerializeField] private GameObject play;
@@ -16,10 +15,11 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private TextMeshProUGUI planetPositionText;
     [SerializeField] private TextMeshProUGUI planetSpeedText;
     [SerializeField] private TextMeshProUGUI planetMassText;
+    [SerializeField] private Toggle toggleDisplayArrows;
     private bool isOpen = true;
     private bool isPaused = true;
 
-    private Verlet currentVerlet;
+    private GameObject aimObject;
 
     private void Start()
     {
@@ -80,17 +80,22 @@ public class SettingsMenu : MonoBehaviour
         SceneManager.LoadScene(currentScene.name);
     }
 
-    public void SetPlanetInfosVariables(Verlet verlet)
+    public void SetPlanetInfosVariables(GameObject obj)
     {
-        currentVerlet = verlet;
+        aimObject = obj;
     }
 
     private void UpdatePlanetInfos()
     {
-        Vector3 planetPos = currentVerlet.gameObject.transform.position;
+        Vector3 planetPos = aimObject.transform.position * solarSystemManager.astronomicUnit;
         planetPositionText.text = "X:" + planetPos.x.ToString("0.00") + " Y:" + planetPos.y.ToString("0.00") + " Z:" + planetPos.z.ToString("0.00");
-        planetSpeedText.text = "Speed: " + currentVerlet.GetSpeed().ToString("0.00");
-        planetMassText.text = "Mass: " + currentVerlet.GetMass().ToString("0.00");
+        planetSpeedText.text = "Speed: " + (aimObject.GetComponent<Verlet>().GetSpeed() * solarSystemManager.astronomicVelocity).ToString("0.00");
+        planetMassText.text = "Mass: " + (aimObject.GetComponent<Verlet>().GetMass() * solarSystemManager.astronomicMass).ToString("0.00");
+    }
+
+    private void UpdateArrows()
+    {
+        aimObject.GetComponent<VectorialField>().DisplayField(toggleDisplayArrows.isOn);
     }
 
     public void SetPlanetInfosVisible(bool visible)
@@ -100,9 +105,10 @@ public class SettingsMenu : MonoBehaviour
 
     private void Update()
     {
-        if(currentVerlet)
+        if(aimObject)
         {
             UpdatePlanetInfos();
+            UpdateArrows();
         }
     }
 }

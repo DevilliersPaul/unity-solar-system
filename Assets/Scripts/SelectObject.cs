@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class SelectObject : MonoBehaviour
 {
@@ -61,26 +62,25 @@ public class SelectObject : MonoBehaviour
                 RaycastHit hit;
                 if (Physics.Raycast(Camera.main.ScreenPointToRay(Input.mousePosition), out hit))
                 {
-                    if(hit.transform.gameObject != aimObject)
+                    if(hit.transform.gameObject != aimObject && hit.transform.GetComponent<SphereCollider>() && hit.transform.position != sunTransform.position)
                     {
                         ResetValues();
+                        if (audioSource)
+                            audioSource.PlayOneShot(click);
 
-                        if (hit.transform.GetComponent<SphereCollider>() && hit.transform.position != sunTransform.position)
-                        {
-                            if (audioSource)
-                                audioSource.PlayOneShot(click);
-
-                            aimObject = hit.collider.gameObject;
-                            SetStartRotation();
-                            startPosition = transform.position;
-                            isMovingToObject = true;
-                            freeLook = false;
-                        }
+                        aimObject = hit.collider.gameObject;
+                        SetStartRotation();
+                        startPosition = transform.position;
+                        isMovingToObject = true;
+                        freeLook = false;
                     }
                 }
                 else
                 {
-                    ResetValues();
+                    if (!EventSystem.current.IsPointerOverGameObject())
+                    {
+                        ResetValues();
+                    }
                 }
             }
         }
@@ -196,7 +196,7 @@ public class SelectObject : MonoBehaviour
             isMovingToObject = false;
             isObjectVisualized = true;
             menu.SetPlanetInfosVisible(true);
-            menu.SetPlanetInfosVariables(aimObject.GetComponent<Verlet>());
+            menu.SetPlanetInfosVariables(aimObject);
         }
     }
 
