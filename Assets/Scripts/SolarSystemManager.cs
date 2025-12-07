@@ -14,8 +14,10 @@ public class SolarSystemManager : MonoBehaviour
     public List<Verlet> astralObjects = new();
 
     private const double GConstant = 6.67430e-11;
+
     [HideInInspector] public GravitationalField gravitationalField;
     [HideInInspector] public ObjectPool vectorPool;
+    [HideInInspector] public int initAstralObjectsCount;
 
     void Awake()
     {
@@ -29,6 +31,7 @@ public class SolarSystemManager : MonoBehaviour
 
         gravitationalField = GetComponent<GravitationalField>();
         vectorPool = GetComponent<ObjectPool>();
+        initAstralObjectsCount = astralObjects.Count;
     }
 
     public double GetGravitationnalConst()

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Unity.VisualScripting;
+using UnityEngine;
 
 public class Verlet : MonoBehaviour
 {
@@ -16,6 +17,22 @@ public class Verlet : MonoBehaviour
     private Vector3 realPosition;
     private SolarSystemManager solarSystemManager;
 
+    private Vector3 initialPosition;
+
+    private void Awake()
+    {
+        trailRenderer = GetComponent<TrailRenderer>();
+
+        if (trailRenderer)
+        {
+            trailRenderer.endWidth = 0.004f;
+            trailRenderer.startWidth = transform.localScale.x;
+            trailRenderer.startWidth = Mathf.Clamp(trailRenderer.startWidth, 0f, 0.1f);
+            trailRenderer.minVertexDistance = 0.01f;
+            trailRenderer.enabled = false;
+        }
+    }
+
     private void Start()
     {
         solarSystemManager = SolarSystemManager.instance;
@@ -23,16 +40,11 @@ public class Verlet : MonoBehaviour
         realPosition = transform.position * solarSystemManager.astronomicUnit;
         transform.position = realPosition / solarSystemManager.astronomicUnit * positionMultiplier;
 
-        trailRenderer = GetComponent<TrailRenderer>();
-        if (trailRenderer)
-        {
-            trailRenderer.endWidth = 0.004f;
-            trailRenderer.startWidth = transform.localScale.x;
-            trailRenderer.startWidth = Mathf.Clamp(trailRenderer.startWidth, 0f, 0.1f);
-            trailRenderer.minVertexDistance = 0.01f;
-        }
-
         currentVelocity = initialVelocity;
+        initialPosition = transform.position;
+
+        if(trailRenderer)
+            trailRenderer.enabled = true;
     }
 
     void Update()
@@ -44,14 +56,14 @@ public class Verlet : MonoBehaviour
         realPosition = ComputeNextPosition();
         transform.position = (realPosition / solarSystemManager.astronomicUnit) * positionMultiplier;
 
-        if (trailRenderer)
+        if(trailRenderer)
         {
-            if(Mathf.Abs(previousTrailTime - trailTime) > 0.001f)
+            if (trailRenderer.enabled)
             {
                 trailRenderer.time = trailTime;
             }
 
-            previousTrailTime = trailTime;
+            trailRenderer.enabled = true;
         }
     }
 
@@ -83,5 +95,20 @@ public class Verlet : MonoBehaviour
     public float GetSpeed()
     {
         return initialVelocity.magnitude;
+    }
+
+    public void Reinitialize()
+    {
+        if(trailRenderer)
+        {
+            trailRenderer.time = 0f;
+            trailRenderer.enabled = false;
+        }
+
+        previousAcc = Vector3.zero;
+        currentAcc = Vector3.zero;
+        currentVelocity = initialVelocity;
+        transform.position = initialPosition / positionMultiplier;
+        realPosition = transform.position * solarSystemManager.astronomicUnit;
     }
 }

@@ -1,11 +1,11 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class SettingsMenu : MonoBehaviour
 {
-    [SerializeField] private SolarSystemManager solarSystemManager;
     [SerializeField] private GameObject settingsPanel;
     [SerializeField] private GameObject pause;
     [SerializeField] private GameObject play;
@@ -20,11 +20,14 @@ public class SettingsMenu : MonoBehaviour
     private bool isPaused = true;
 
     private GameObject aimObject;
+    private SolarSystemManager solarSystemManager;
 
     private void Start()
     {
         sliderTime.minValue = 0;
         sliderTime.maxValue = 9600;
+
+        solarSystemManager = SolarSystemManager.instance;
 
         solarSystemManager.timeStep = 0;
         sliderTime.value = 0;
@@ -76,8 +79,18 @@ public class SettingsMenu : MonoBehaviour
 
     public void ResetLevel()
     {
-        Scene currentScene = SceneManager.GetActiveScene();
-        SceneManager.LoadScene(currentScene.name);
+        for(int i = solarSystemManager.astralObjects.Count - 1; i > 0 ; i--)
+        {
+            if (i < solarSystemManager.initAstralObjectsCount)
+            {
+                solarSystemManager.astralObjects[i].Reinitialize();
+            }
+            else
+            {
+                Destroy(solarSystemManager.astralObjects[i].gameObject);
+                solarSystemManager.astralObjects.RemoveAt(i);
+            }
+        }
     }
 
     public void SetPlanetInfosVariables(GameObject obj)
