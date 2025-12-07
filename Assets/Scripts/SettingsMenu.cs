@@ -18,6 +18,8 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private Toggle toggleDisplayArrows;
     private bool isOpen = true;
     private bool isPaused = true;
+    private const double EarthMassKg = 5.972e24;
+
 
     private GameObject aimObject;
 
@@ -87,11 +89,23 @@ public class SettingsMenu : MonoBehaviour
 
     private void UpdatePlanetInfos()
     {
+      
         Vector3 planetPos = aimObject.transform.position * solarSystemManager.astronomicUnit;
-        planetPositionText.text = "X:" + planetPos.x.ToString("0.00") + " Y:" + planetPos.y.ToString("0.00") + " Z:" + planetPos.z.ToString("0.00");
-        planetSpeedText.text = "Speed: " + (aimObject.GetComponent<Verlet>().GetSpeed() * solarSystemManager.astronomicVelocity).ToString("0.00");
-        planetMassText.text = "Mass: " + (aimObject.GetComponent<Verlet>().GetMass() * solarSystemManager.astronomicMass).ToString("0.00");
-    }
+
+        planetPositionText.text ="X: " + planetPos.x.ToString("0.00E0") + " m\n" + "Y: " + planetPos.y.ToString("0.00E0") + " m\n" + "Z: " + planetPos.z.ToString("0.00E0") + " m";
+
+
+        Verlet verlet = aimObject.GetComponent<Verlet>();
+
+        double speedMS = verlet.GetSpeed() * solarSystemManager.astronomicVelocity;
+        double speedKmS = speedMS / 1000.0;
+
+        double massKg = verlet.GetMass() * solarSystemManager.astronomicMass;
+        double massEarth = massKg / EarthMassKg;
+
+        planetSpeedText.text = "Speed: " + ChangeFormat(speedKmS, "km/s");
+        planetMassText.text = "Mass: " + ChangeFormat(massKg, "kg") + " (" + massEarth.ToString("0.00") + " M)";
+}
 
     private void UpdateArrows()
     {
@@ -111,4 +125,9 @@ public class SettingsMenu : MonoBehaviour
             UpdateArrows();
         }
     }
+    private string ChangeFormat(double value, string unit)
+    {
+        return value.ToString("0.00E0") + " " + unit;
+    }
+
 }
