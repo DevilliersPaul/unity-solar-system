@@ -34,7 +34,6 @@ public class VectorialField : MonoBehaviour
 
         density = 7;
         vectorOffset = 4;
-        displayField = true;
 
         GenerateField();
         SaveSettings();

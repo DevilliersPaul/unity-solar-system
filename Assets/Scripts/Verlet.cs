@@ -99,7 +99,7 @@ public class Verlet : MonoBehaviour
 
     public float GetSpeed()
     {
-        return initialVelocity.magnitude;
+        return currentVelocity.magnitude;
     }
 
     public void Reinitialize()

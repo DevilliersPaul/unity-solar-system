@@ -1407,7 +1407,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VectorialField
   ignoreSun: 1
-  displayField: 1
+  displayField: 0
   field3D: 0
   circularField: 0
   density: 7
@@ -2153,7 +2153,7 @@ MonoBehaviour:
   onValueChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_IsOn: 1
+  m_IsOn: 0
 --- !u!1 &530690241
 GameObject:
   m_ObjectHideFlags: 0
@@ -2432,7 +2432,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VectorialField
   ignoreSun: 1
-  displayField: 1
+  displayField: 0
   field3D: 0
   circularField: 0
   density: 7
@@ -3147,7 +3147,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VectorialField
   ignoreSun: 1
-  displayField: 1
+  displayField: 0
   field3D: 0
   circularField: 0
   density: 7
@@ -4260,7 +4260,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d96e8e6ce28f31e46a993d0f2bf305e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsMenu
-  solarSystemManager: {fileID: 1104700047}
   settingsPanel: {fileID: 715423176}
   pause: {fileID: 707437725}
   play: {fileID: 1423050009}
@@ -4547,7 +4546,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VectorialField
   ignoreSun: 1
-  displayField: 1
+  displayField: 0
   field3D: 0
   circularField: 0
   density: 7
@@ -4834,6 +4833,7 @@ MonoBehaviour:
   - {fileID: 1123287720}
   gravitationalField: {fileID: 0}
   vectorPool: {fileID: 0}
+  initAstralObjectsCount: 0
 --- !u!4 &1104700048
 Transform:
   m_ObjectHideFlags: 0
@@ -5213,7 +5213,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VectorialField
   ignoreSun: 1
-  displayField: 1
+  displayField: 0
   field3D: 0
   circularField: 0
   density: 7
@@ -5645,7 +5645,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VectorialField
   ignoreSun: 0
-  displayField: 1
+  displayField: 0
   field3D: 0
   circularField: 0
   density: 7
@@ -7292,7 +7292,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VectorialField
   ignoreSun: 1
-  displayField: 1
+  displayField: 0
   field3D: 0
   circularField: 0
   density: 7
@@ -7878,7 +7878,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VectorialField
   ignoreSun: 1
-  displayField: 1
+  displayField: 0
   field3D: 0
   circularField: 0
   density: 7
@@ -8568,7 +8568,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VectorialField
   ignoreSun: 1
-  displayField: 1
+  displayField: 0
   field3D: 0
   circularField: 0
   density: 7
