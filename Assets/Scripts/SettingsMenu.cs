@@ -9,6 +9,7 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private GameObject play;
     [SerializeField] private GameObject planetInfos;
     [SerializeField] private GameObject buttonDisplayPlanetInfos;
+    [SerializeField] private GameObject cameraInputs;
     [SerializeField] private Slider sliderTime;
     [SerializeField] private TextMeshProUGUI sliderTextTime;
     [SerializeField] private TextMeshProUGUI planetPositionText;
@@ -181,5 +182,10 @@ public class SettingsMenu : MonoBehaviour
         sliderDensity.gameObject.SetActive(display);
         sliderVectorOffset.gameObject.SetActive(display);
         sliderNumberCircle.gameObject.SetActive(display && toggleSetCircularField.isOn);
+    }
+
+    public void DisplayCameraInputs()
+    {
+        cameraInputs.SetActive(!cameraInputs.activeSelf);
     }
 }
