@@ -89,6 +89,8 @@ public class SettingsMenu : MonoBehaviour
 
     public void ResetLevel()
     {
+        TogglePause();
+
         for(int i = solarSystemManager.astralObjects.Count - 1; i > 0 ; i--)
         {
             if (i < solarSystemManager.initAstralObjectsCount)
