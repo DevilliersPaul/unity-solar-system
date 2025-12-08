@@ -355,6 +355,36 @@ public class VectorialField : MonoBehaviour
         displayField = display;
     }
 
+    public void IgnoreSun(bool ignore)
+    {
+        ignoreSun = ignore;
+    }
+
+    public void SetField3D(bool field)
+    {
+        field3D = field;
+    }
+
+    public void SetCircularField(bool circular)
+    {
+        circularField = circular;
+    }
+
+    public void UpdateDensity(int newDensity)
+    {
+        density = newDensity;
+    }
+
+    public void UpdateVectorOffset(float newVectorOffset)
+    {
+        vectorOffset = newVectorOffset;
+    }
+
+    public void UpdateNumberCircle(int newNumberCircle)
+    {
+        nbCircles = newNumberCircle;
+    }
+
     private bool DataChanged()
     {
         return density != lastDensity || field3D != lastField3D || circularField != lastCircularField;

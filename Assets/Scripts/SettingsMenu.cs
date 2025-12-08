@@ -1,7 +1,5 @@
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class SettingsMenu : MonoBehaviour
@@ -10,16 +8,22 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private GameObject pause;
     [SerializeField] private GameObject play;
     [SerializeField] private GameObject planetInfos;
+    [SerializeField] private GameObject buttonDisplayPlanetInfos;
     [SerializeField] private Slider sliderTime;
     [SerializeField] private TextMeshProUGUI sliderTextTime;
     [SerializeField] private TextMeshProUGUI planetPositionText;
     [SerializeField] private TextMeshProUGUI planetSpeedText;
     [SerializeField] private TextMeshProUGUI planetMassText;
     [SerializeField] private Toggle toggleDisplayArrows;
+    [SerializeField] private Toggle toggleIgnoreSun;
+    [SerializeField] private Toggle toggleSetField3D;
+    [SerializeField] private Toggle toggleSetCircularField;
+    [SerializeField] private Slider sliderDensity;
+    [SerializeField] private Slider sliderVectorOffset;
+    [SerializeField] private Slider sliderNumberCircle;
     private bool isOpen = true;
     private bool isPaused = true;
     private const double EarthMassKg = 5.972e24;
-
 
     private GameObject aimObject;
     private SolarSystemManager solarSystemManager;
@@ -35,6 +39,9 @@ public class SettingsMenu : MonoBehaviour
         sliderTime.value = 0;
 
         sliderTime.onValueChanged.AddListener(OnSliderChangedTime);
+        sliderDensity.onValueChanged.AddListener(OnChangeSliderDensity);
+        sliderVectorOffset.onValueChanged.AddListener(OnChangeSliderVectorOffset);
+        sliderNumberCircle.onValueChanged.AddListener(OnChangeSliderNumberCircle);
         UpdateSliderTime();
         SetPlanetInfosVisible(false);
     }
@@ -102,7 +109,6 @@ public class SettingsMenu : MonoBehaviour
 
     private void UpdatePlanetInfos()
     {
-      
         Vector3 planetPos = aimObject.transform.position * solarSystemManager.astronomicUnit;
 
         planetPositionText.text ="X: " + planetPos.x.ToString("0.00E0") + " m\n" + "Y: " + planetPos.y.ToString("0.00E0") + " m\n" + "Z: " + planetPos.z.ToString("0.00E0") + " m";
@@ -122,12 +128,35 @@ public class SettingsMenu : MonoBehaviour
 
     private void UpdateArrows()
     {
-        aimObject.GetComponent<VectorialField>().DisplayField(toggleDisplayArrows.isOn);
+        VectorialField vectorialField = aimObject.GetComponent<VectorialField>();
+        vectorialField.DisplayField(toggleDisplayArrows.isOn);
+        vectorialField.IgnoreSun(toggleIgnoreSun.isOn);
+        vectorialField.SetField3D(toggleSetField3D.isOn);
+        vectorialField.SetCircularField(toggleSetCircularField.isOn);
+    }
+
+    public void SetPlanetInfosMenuVisible()
+    {
+        planetInfos.SetActive(!planetInfos.activeSelf);
     }
 
     public void SetPlanetInfosVisible(bool visible)
     {
+        buttonDisplayPlanetInfos.SetActive(visible);
         planetInfos.SetActive(visible);
+    }
+
+    private void OnChangeSliderDensity(float density)
+    {
+        aimObject.GetComponent<VectorialField>().UpdateDensity((int)density);
+    }
+    private void OnChangeSliderVectorOffset(float vectorOffset)
+    {
+        aimObject.GetComponent<VectorialField>().UpdateVectorOffset(vectorOffset);
+    }
+    private void OnChangeSliderNumberCircle(float numberCircle)
+    {
+        aimObject.GetComponent<VectorialField>().UpdateNumberCircle((int)numberCircle);
     }
 
     private void Update()
@@ -136,6 +165,7 @@ public class SettingsMenu : MonoBehaviour
         {
             UpdatePlanetInfos();
             UpdateArrows();
+            DisplayArrowsParameters(toggleDisplayArrows.isOn);
         }
     }
     private string ChangeFormat(double value, string unit)
@@ -143,4 +173,13 @@ public class SettingsMenu : MonoBehaviour
         return value.ToString("0.00E0") + " " + unit;
     }
 
+    private void DisplayArrowsParameters(bool display)
+    {
+        toggleIgnoreSun.gameObject.SetActive(display);
+        toggleSetCircularField.gameObject.SetActive(display);
+        toggleSetField3D.gameObject.SetActive(display);
+        sliderDensity.gameObject.SetActive(display);
+        sliderVectorOffset.gameObject.SetActive(display);
+        sliderNumberCircle.gameObject.SetActive(display && toggleSetCircularField.isOn);
+    }
 }
